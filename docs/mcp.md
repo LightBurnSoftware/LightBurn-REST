@@ -238,6 +238,7 @@ endpoint, with or without the bridge.
 | `move_shapes` | Move shapes by an offset or to a point |
 | `copy_shapes` | Copy shapes, optionally placing the copies |
 | `delete_shapes` | Delete shapes |
+| `export_shapes` | Shapes as one SVG document, to read or edit their outlines |
 | `import_file` | Import a file or generated SVG into the project, with placement |
 | `open_project` | Replace the project with a file |
 
@@ -250,6 +251,11 @@ file; the import runs in the background. Its result appears in `get_state` as
 `last_import`, numbered so the assistant can tell it is the one it started.
 After an import, its `shape_ids` name the new top-level shapes, so the
 assistant can move or copy what it just added.
+
+To change a shape's outline, the assistant exports it with `export_shapes`,
+edits the SVG, imports the result in the same place, and deletes the original.
+`export_shapes` refuses an SVG over 1 MB, which usually means embedded images:
+the assistant then exports fewer shapes at a time.
 
 Shape positions and `import_file`'s position are always in
 [screen coordinates](shapes.md#coordinates): millimetres from the bottom-left

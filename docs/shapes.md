@@ -1,13 +1,14 @@
 # Shapes
 
-The API can list the shapes of the current page with the `project`
-[capability](capabilities.md), and move, copy and delete them with
-`project_write`.
+The API can list the shapes of the current page and export them as SVG with
+the `project` [capability](capabilities.md), and move, copy and delete them
+with `project_write`.
 
 | Endpoint | Capability | Behavior |
 |----------|------------|----------|
 | `GET /api/shapes` | `project` | The top-level shapes of the current page, in drawing order |
 | `GET /api/shapes/{id}` | `project` | One top-level shape; a group comes with its children |
+| `POST /api/shapes/export` | `project` | Shapes as one SVG document; changes nothing |
 | `POST /api/shapes/move` | `project_write` | Move shapes by an offset or to a point |
 | `POST /api/shapes/copy` | `project_write` | Copy shapes, optionally placing the copies |
 | `POST /api/shapes/delete` | `project_write` | Delete shapes |
@@ -98,9 +99,44 @@ the application, or that a job file uses.
 contents, nested in full. Children have ids too, but they can only be read
 this way: the write endpoints take top-level shapes only.
 
+## Exporting shapes
+
+The list gives each shape's place and size, not its outline. For the outline,
+`POST /api/shapes/export` returns shapes as one SVG document, as **File →
+Export** writes it:
+
+```json
+{ "ids": [2, 6], "coordinates": "screen" }
+```
+
+```json
+{
+  "ids": [2, 6],
+  "bounds": { "x": 10, "y": 10, "width": 235, "height": 105 },
+  "coordinates": "screen",
+  "axes": { "x": "right", "y": "up" },
+  "svg": "<?xml version=\"1.0\" standalone=\"no\"?>\n<svg ...>...</svg>\n"
+}
+```
+
+- The SVG is in mm and looks as the shapes do on screen. Text comes as
+  outlines, images are embedded as PNG, and a group comes with its contents.
+- Each shape is drawn in its layer's color, stroked, or filled on a fill
+  layer. An upload maps those colors back to the same layers.
+- Variable text shows the values it would output, as in a File → Export.
+- `bounds` is the shapes' combined box, in the frame `coordinates` names.
+- Nothing in the project changes.
+
+To change a shape's outline, export it, edit the SVG, and upload the result
+in its place: with `X-Coordinates: screen`, set `X-Position-X` and
+`X-Position-Y` to the exported `bounds.x` and `bounds.y` and `X-Origin` to
+`bottom-left` (see [Uploading](uploading.md)). Then delete the original. The
+same works for part of a group: export the group, change the part, upload the
+result and delete the old group.
+
 ## Changing shapes
 
-All three write endpoints take a JSON body with `ids`, a non-empty array of
+The three write endpoints take a JSON body with `ids`, a non-empty array of
 top-level shapes on the current page.
 
 ### Placement
@@ -132,7 +168,8 @@ as Edit > Duplicate does.
 ### Groups
 
 Only top-level shapes can be moved, copied or deleted. To change part of a
-group, read the group, upload a replacement and delete the old group.
+group, export the group, upload an edited copy and delete the old group (see
+[Exporting shapes](#exporting-shapes)).
 
 ### How a change is applied
 

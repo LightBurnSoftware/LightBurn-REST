@@ -25,7 +25,7 @@ A tool that adjusts cut settings typically needs `project` to read them and
 | Wire string | Grants | Endpoints |
 |-------------|--------|-----------|
 | `state` | Read-only machine and job state | `GET /api/status`, `GET /api/position`, `GET /api/jog/settings`, `GET /api/goto/saved`, `GET /api/units`, `GET /api/events`, `GET /api/events/poll` |
-| `project` | Read-only project data | `GET /api/project`, `GET /api/layers`, `GET /api/cuts`, `GET /api/cuts/{index}`, `GET /api/shapes`, `GET /api/shapes/{id}`, `GET /api/material-library`, `GET /api/overlay`, `GET /api/overlay/metadata` |
+| `project` | Read-only project data | `GET /api/project`, `GET /api/layers`, `GET /api/cuts`, `GET /api/cuts/{index}`, `GET /api/shapes`, `GET /api/shapes/{id}`, `POST /api/shapes/export`, `GET /api/material-library`, `GET /api/overlay`, `GET /api/overlay/metadata` |
 | `upload` | Submit files for import | `POST /api/file/upload`, `POST /api/file/open` |
 | `project_write` | Change project data | `POST /api/cuts/{index}`, `POST /api/shapes/move`, `POST /api/shapes/copy`, `POST /api/shapes/delete` |
 

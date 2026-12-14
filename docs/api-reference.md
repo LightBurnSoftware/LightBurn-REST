@@ -42,6 +42,7 @@ most recently focused window — see [Overview](overview.md#multiple-instances).
 | `GET /api/cuts/{index}` | A single cut entry by flat index |
 | `GET /api/shapes` | Top-level shapes of the current page, with ids and bounds |
 | `GET /api/shapes/{id}` | One top-level shape; a group with its children |
+| `POST /api/shapes/export` | Top-level shapes as one SVG document, with their bounds; changes nothing |
 | `GET /api/material-library` | Loaded material / operations library |
 | `GET /api/overlay` | Camera overlay image as PNG (LightBurn only) |
 | `GET /api/overlay/metadata` | Overlay size, workspace placement and change token |

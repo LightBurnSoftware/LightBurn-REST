@@ -548,14 +548,7 @@ components:
         layer_index:
           type: [integer, 'null']
           description: The layer, as `/api/layers` reports it; null for a group.
-        bounds:
-          type: object
-          description: x and y are the corner with the lowest values in that frame; in `screen`, the bottom-left corner as seen.
-          properties:
-            x: { type: number }
-            y: { type: number }
-            width: { type: number }
-            height: { type: number }
+        bounds: { $ref: '#/components/schemas/ShapeBounds' }
         locked: { type: boolean }
         hidden: { type: boolean }
         selected: { type: boolean }
@@ -569,6 +562,15 @@ components:
           type: array
           description: Groups only, and only from `GET /api/shapes/{id}`, nested in full.
           items: { $ref: '#/components/schemas/Shape' }
+
+    ShapeBounds:
+      type: object
+      description: In mm. x and y are the corner with the lowest values in the frame; in `screen`, the bottom-left corner as seen.
+      properties:
+        x: { type: number }
+        y: { type: number }
+        width: { type: number }
+        height: { type: number }
 
     ShapeAxes:
       type: object
@@ -728,7 +730,9 @@ paths:
       summary: Connection status
       description: |
         When no machine is attached, `connected` and the `supports_*` flags are
-        `false` and `device_name` still names the selected device profile. The
+        `false` and `device_name` still names the selected device profile.
+        `connected` is also always `false` for a device profile that never
+        talks to a machine, such as **No Machine**. The
         endpoint always answers — it does not fail or return an empty body
         because nothing is connected.
 
@@ -1372,6 +1376,66 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
 
+  /api/shapes/export:
+    post:
+      summary: Export shapes as SVG
+      description: |
+        The shapes as one SVG document, as **File → Export** writes it: in
+        mm, drawn as on screen, text as outlines, images embedded as PNG, and
+        each shape in its layer's color (stroked, or filled on a fill layer),
+        which an upload maps back to that layer. Variable text shows the
+        values it would output. Changes nothing. Requires `project`.
+
+        `bounds` is the shapes' combined box in the request's frame. To change
+        a shape's outline, export it with `coordinates: screen`, edit the SVG,
+        upload the result with `X-Coordinates: screen`, `X-Position-X` and
+        `X-Position-Y` set to `bounds.x` and `bounds.y`, and
+        `X-Origin: bottom-left`, then delete the original. Only top-level
+        shapes are addressable; exporting a group exports its children with
+        it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  minItems: 1
+                  items: { type: integer, minimum: 1 }
+                coordinates:
+                  type: string
+                  enum: [workspace, screen]
+                  default: workspace
+                  description: The frame `bounds` is in.
+            example: { ids: [2, 6], coordinates: screen }
+      responses:
+        '200':
+          description: The SVG and the shapes' combined bounds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ids:
+                    type: array
+                    items: { type: integer }
+                  bounds: { $ref: '#/components/schemas/ShapeBounds' }
+                  coordinates: { type: string, enum: [workspace, screen] }
+                  axes: { $ref: '#/components/schemas/ShapeAxes' }
+                  svg: { type: string, description: The SVG document. }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: An id is unknown or on another page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
   /api/shapes/move:
     post:
       summary: Move shapes
@@ -1381,8 +1445,9 @@ paths:
 
         All or nothing: an unknown id, an id inside a group, a locked shape
         or text on a path refuses the whole request and nothing moves. Only
-        top-level shapes are addressable; to change part of a group, read it,
-        upload a replacement and delete the old group.
+        top-level shapes are addressable; to change part of a group, export
+        it with `/api/shapes/export`, upload an edited copy and delete the
+        old group.
       requestBody:
         required: true
         content:

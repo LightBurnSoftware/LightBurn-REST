@@ -36,6 +36,10 @@ changes below ship without a version bump.
   or `screen` (bottom-left of the canvas as drawn, x right, y up). MCP gets
   the same as `get_shapes`, `move_shapes`, `copy_shapes` and
   `delete_shapes`, always in `screen`. Guide: `docs/shapes.md`.
+- `POST /api/shapes/export` (`project`): top-level shapes as one SVG document,
+  as File → Export writes it, with their combined bounds. With an upload and a
+  delete, a client can change a shape's outline or part of a group. MCP gets
+  the same as `export_shapes`, which refuses an SVG over 1 MB.
 - `shape_ids` in the `file_imported` event: the top-level shapes an upload
   added.
 - `X-Coordinates` on `/api/file/upload`: `screen` puts `X-Position-X/Y` in
@@ -91,6 +95,9 @@ changes below ship without a version bump.
 - `global_passes` was not reported at all. On a galvo it repeats the entire
   sub-layer stack, so a client computing total passes from the response was
   low by that factor.
+- `connected` on `GET /api/status` (and the `connection` event) was `true`
+  for device profiles that never talk to a machine, such as **No Machine**.
+  It is now `false` for them, as documented.
 
 ## Unreleased
 
