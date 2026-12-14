@@ -15,6 +15,25 @@ changes below ship without a version bump.
 
 ### Added
 
+- `/mcp`, a built-in MCP endpoint for AI assistants on the App API ports,
+  turned on with **Settings → Extensions → Allow AI Assistants (MCP)**. It
+  offers the four app capabilities as MCP tools, never machine control.
+  Callers on other computers need network access and the network token shown
+  in the same panel. Guide: `docs/mcp.md`.
+- `examples/mcp-bridge/`, a standard-library Python script that connects
+  Claude Desktop, which only starts local programs, to the endpoint.
+- Shapes: `GET /api/shapes` and `GET /api/shapes/{id}` (`project`) list the
+  current page's top-level shapes with session ids and bounds;
+  `POST /api/shapes/move`, `/copy` and `/delete` (`project_write`) change them,
+  one undo step per request, all or nothing. Positions come in two frames,
+  chosen with `coordinates`: `workspace` (the rulers' numbers, the default)
+  or `screen` (bottom-left of the canvas as drawn, x right, y up). MCP gets
+  the same as `get_shapes`, `move_shapes`, `copy_shapes` and
+  `delete_shapes`, always in `screen`. Guide: `docs/shapes.md`.
+- `shape_ids` in the `file_imported` event: the top-level shapes an upload
+  added.
+- `X-Coordinates` on `/api/file/upload`: `screen` puts `X-Position-X/Y` in
+  the screen frame.
 - `profile` on every LightBurn cut entry: `galvo`, `gantry` or `unknown`.
   Derived from the selected device profile, so it is correct with no machine
   physically connected.
@@ -39,6 +58,11 @@ changes below ship without a version bump.
 
 ### Changed (breaking)
 
+- `X-Origin` names the corner as the user sees it. On a LightBurn machine
+  whose origin is on the right or at the rear, it used to name the mirrored
+  corner: `top-left` placed the top-right corner as seen.
+- On MillMage, `X-Position-X/Y` count from the project origin, as the
+  toolbar's X and Y fields do; they ignored the project origin before.
 - `LaserCutParams` now nests a machine-specific block. Exactly one of
   `params.galvo` / `params.gantry` is present, matching the entry's `profile`;
   the other machine's values remain stored in the project but are not

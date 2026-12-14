@@ -89,6 +89,8 @@ nav:
       - Capabilities: guide/capabilities.md
       - Uploading: guide/uploading.md
       - Cut settings: guide/cut-settings.md
+      - Shapes: guide/shapes.md
+      - AI assistants (MCP): guide/mcp.md
       - Versioning: guide/versioning.md
       - Deprecations: guide/deprecations.md
   - API reference:

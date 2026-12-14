@@ -25,16 +25,17 @@ A tool that adjusts cut settings typically needs `project` to read them and
 | Wire string | Grants | Endpoints |
 |-------------|--------|-----------|
 | `state` | Read-only machine and job state | `GET /api/status`, `GET /api/position`, `GET /api/jog/settings`, `GET /api/goto/saved`, `GET /api/units`, `GET /api/events`, `GET /api/events/poll` |
-| `project` | Read-only project data | `GET /api/project`, `GET /api/layers`, `GET /api/cuts`, `GET /api/cuts/{index}`, `GET /api/material-library`, `GET /api/overlay`, `GET /api/overlay/metadata` |
+| `project` | Read-only project data | `GET /api/project`, `GET /api/layers`, `GET /api/cuts`, `GET /api/cuts/{index}`, `GET /api/shapes`, `GET /api/shapes/{id}`, `GET /api/material-library`, `GET /api/overlay`, `GET /api/overlay/metadata` |
 | `upload` | Submit files for import | `POST /api/file/upload`, `POST /api/file/open` |
-| `project_write` | Change project data | `POST /api/cuts/{index}` |
+| `project_write` | Change project data | `POST /api/cuts/{index}`, `POST /api/shapes/move`, `POST /api/shapes/copy`, `POST /api/shapes/delete` |
 
 A token validates against the endpoints its capabilities cover; calling an
 endpoint outside its scope fails authorization even though the token itself is
 valid.
 
 `project_write` is independent of `project`: request both if you need to read
-cut settings as well as change them. See [Cut settings](cut-settings.md).
+cut settings or shapes as well as change them. See [Cut settings](cut-settings.md)
+and [Shapes](shapes.md).
 
 > **`project` includes camera imagery.** `GET /api/overlay` returns the camera
 > overlay drawn on the workspace — a photograph of the user's machine and

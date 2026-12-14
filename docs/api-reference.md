@@ -40,6 +40,8 @@ most recently focused window — see [Overview](overview.md#multiple-instances).
 | `GET /api/layers` | All 32 layer definitions |
 | `GET /api/cuts` | Cut settings for all layers or operations (product-specific) |
 | `GET /api/cuts/{index}` | A single cut entry by flat index |
+| `GET /api/shapes` | Top-level shapes of the current page, with ids and bounds |
+| `GET /api/shapes/{id}` | One top-level shape; a group with its children |
 | `GET /api/material-library` | Loaded material / operations library |
 | `GET /api/overlay` | Camera overlay image as PNG (LightBurn only) |
 | `GET /api/overlay/metadata` | Overlay size, workspace placement and change token |
@@ -52,17 +54,21 @@ most recently focused window — see [Overview](overview.md#multiple-instances).
 | `POST /api/file/open` | Replace the current project with the uploaded file |
 
 See [Uploading files](uploading.md) for the request body, `X-Filename`, and the
-placement headers (`X-Position-X/Y`, `X-Origin`, `X-Group-Shapes`).
+placement headers (`X-Position-X/Y`, `X-Coordinates`, `X-Origin`, `X-Group-Shapes`).
 
 ## `project_write` capability — change project data
 
 | Method & path | Description |
 |---------------|-------------|
 | `POST /api/cuts/{index}` | Partial update of one cut entry; returns the updated entry |
+| `POST /api/shapes/move` | Move top-level shapes by an offset or to a point |
+| `POST /api/shapes/copy` | Copy top-level shapes, optionally placing the copies |
+| `POST /api/shapes/delete` | Delete top-level shapes |
 
 See [Cut settings](cut-settings.md) for the fields each product accepts, how
 changes are validated and applied, and the `409` returned while the cut editor
-is open.
+is open. See [Shapes](shapes.md) for shape ids, placement, and the rules for
+locked shapes and groups; each shape request is one undo step.
 
 ## Conventions
 

@@ -39,9 +39,14 @@ specific workspace coordinate:
 
 | Header | Meaning |
 |--------|---------|
-| `X-Position-X`, `X-Position-Y` | Anchor point in workspace mm (workpiece origin). Must be sent as a pair. |
-| `X-Origin` | Which corner of the import's bounding box sits at the anchor: `top-left` … `bottom-right`, or `center` (default). Ignored unless both position headers are present. |
+| `X-Position-X`, `X-Position-Y` | Anchor point in mm. Must be sent as a pair. |
+| `X-Coordinates` | The frame of the anchor point: `workspace` (default), the numbers on the rulers and in the toolbar's X and Y fields, or `screen`, from the bottom-left of the workspace as drawn, x right and y up. See [Shapes: Coordinates](shapes.md#coordinates). |
+| `X-Origin` | Which corner of the import's bounding box sits at the anchor, as the user sees it: `top-left` … `bottom-right`, or `center` (default). Ignored unless both position headers are present. |
 | `X-Group-Shapes` | `"true"` keeps imported shapes grouped; `"false"` (default) uses the app's global grouping preference. |
+
+On a machine whose origin is not at the front left, `X-Origin: top-left` names
+the top-left corner on screen, as the toolbar's anchor does. On MillMage,
+`workspace` positions count from the project origin, as the toolbar shows them.
 
 ## Knowing when the import finished
 
@@ -49,7 +54,9 @@ The `202` only means the file was received — for both endpoints. The actual
 result arrives over the [`state`](capabilities.md) channel as a
 `file_imported` event, carrying `{"success": true}` or
 `{"success": false, "error": "…"}`. Request the `state` capability too if you
-need to confirm the import.
+need to confirm the import. After a successful upload the event also carries
+`shape_ids`, the ids of the top-level shapes it added, for the
+[shape endpoints](shapes.md).
 
 **For `/api/file/open`, `success` is reliable only for native project files**
 (`.lbrn` / `.lbrn2` on LightBurn, `.mage` on MillMage). Opening a template
