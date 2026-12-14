@@ -20,8 +20,13 @@ changes below ship without a version bump.
   offers the four app capabilities as MCP tools, never machine control.
   Callers on other computers need network access and the network token shown
   in the same panel. Guide: `docs/mcp.md`.
+- **Add to Claude Desktop** (Windows and macOS), beside the MCP check box:
+  the application builds a Claude Desktop extension (`.mcpb`) for itself and
+  shows it in a file window, ready to drag onto Claude Desktop's Extensions
+  page. No Python, Node.js or config file needed.
 - `examples/mcp-bridge/`, a standard-library Python script that connects
-  Claude Desktop, which only starts local programs, to the endpoint.
+  Claude Desktop on another computer, or another assistant that only starts
+  local programs, to the endpoint.
 - Shapes: `GET /api/shapes` and `GET /api/shapes/{id}` (`project`) list the
   current page's top-level shapes with session ids and bounds;
   `POST /api/shapes/move`, `/copy` and `/delete` (`project_write`) change them,

@@ -10,6 +10,12 @@ to over stdin and stdout, and its custom connectors run from Anthropic's
 servers, which cannot reach your computer. `lightburn_mcp_bridge.py` is that
 program: it passes each message between Claude Desktop and the endpoint.
 
+**On the computer running LightBurn, you do not need this script.** Click
+**Add to Claude Desktop** in **Settings → Extensions** instead: the
+application installs a Claude Desktop extension that does the same job, with
+nothing to configure. Use this script for Claude Desktop on another computer
+(with `--token`), or for another assistant that only starts local programs.
+
 ## Requirements
 
 - LightBurn or MillMage with **Allow AI Assistants (MCP)** on.

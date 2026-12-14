@@ -88,13 +88,35 @@ From another computer, add `--header "Authorization: Bearer <token>"`.
 
 ### Claude Desktop
 
-Claude Desktop starts its local servers as programs and cannot connect to an
-address. Use the
-[MCP bridge](https://github.com/LightBurnSoftware/LightBurn-REST/tree/main/examples/mcp-bridge),
-a small Python script that Claude Desktop starts and that relays to the
-endpoint. Its README has the configuration for Windows and macOS. Claude's
-custom connectors (Settings → Connectors) cannot reach the endpoint: they
-connect from Anthropic's servers, not from your computer.
+On Windows and macOS, click **Add to Claude Desktop** beside the check box in
+**Settings → Extensions**. The application creates a Claude Desktop extension
+for itself, `LightBurn.mcpb` (MillMage: `MillMage.mcpb`), and shows it selected
+in a file window. In Claude Desktop, open **Settings → Desktop app →
+Extensions** and drag the file onto that page; Claude Desktop asks you to
+confirm the install. Where Claude Desktop opens `.mcpb` files itself, the
+button opens the file in it directly.
+
+That is all: Claude Desktop runs the extension with its own Node.js, so there
+is nothing else to install. LightBurn and MillMage each add their own
+extension. If your Claude account belongs to an organization, its admin can
+turn extensions off; the Extensions page then has no place to drop the file.
+
+Claude Desktop starts the extension when it starts. If the application is
+closed or the check box is off, Claude reports that it cannot reach it; start
+the application, tick the box, and ask again.
+
+The extension always uses the default port (LightBurn `19520`, MillMage
+`19521`), so with more than one copy open it works with whichever copy you last
+clicked into. It cannot yet be pointed at a device's own API port to stay with
+one device's copy. To do that, use the bridge below with `--url` and that port.
+
+For Claude Desktop on another computer, use the
+[MCP bridge](https://github.com/LightBurnSoftware/LightBurn-REST/tree/main/examples/mcp-bridge)
+instead, a small Python script that Claude Desktop starts and that relays to
+the endpoint with the network token. Its README has the configuration for
+Windows and macOS. Claude's custom connectors (Settings → Connectors) cannot
+reach the endpoint: they connect from Anthropic's servers, not from your
+computer.
 
 ### ChatGPT desktop app and Codex
 
