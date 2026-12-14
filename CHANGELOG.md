@@ -22,8 +22,9 @@ changes below ship without a version bump.
   in the same panel. Guide: `docs/mcp.md`.
 - **Add to Claude Desktop** (Windows and macOS), beside the MCP check box:
   the application builds a Claude Desktop extension (`.mcpb`) for itself and
-  shows it in a file window, ready to drag onto Claude Desktop's Extensions
-  page. No Python, Node.js or config file needed.
+  opens it in Claude Desktop (macOS), or shows it in a file window, ready to
+  drag onto Claude Desktop's Extensions page (Windows). No Python, Node.js or
+  config file needed.
 - `examples/mcp-bridge/`, a standard-library Python script that connects
   Claude Desktop on another computer, or another assistant that only starts
   local programs, to the endpoint.

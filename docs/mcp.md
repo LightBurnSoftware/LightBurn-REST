@@ -90,16 +90,21 @@ From another computer, add `--header "Authorization: Bearer <token>"`.
 
 On Windows and macOS, click **Add to Claude Desktop** beside the check box in
 **Settings → Extensions**. The application creates a Claude Desktop extension
-for itself, `LightBurn.mcpb` (MillMage: `MillMage.mcpb`), and shows it selected
-in a file window. In Claude Desktop, open **Settings → Desktop app →
-Extensions** and drag the file onto that page; Claude Desktop asks you to
-confirm the install. Where Claude Desktop opens `.mcpb` files itself, the
-button opens the file in it directly.
+for itself, `LightBurn.mcpb` (MillMage: `MillMage.mcpb`), then:
+
+- **macOS:** Claude Desktop opens the file and asks you to confirm the install.
+- **Windows:** the file is shown selected in a file window, because Claude
+  Desktop for Windows does not open `.mcpb` files itself. In Claude Desktop,
+  open **Settings → Desktop app → Extensions** and drag the file onto that
+  page; Claude Desktop asks you to confirm the install.
+
+A Mac without Claude Desktop gets the file window too, with a note on where to
+get Claude Desktop.
 
 That is all: Claude Desktop runs the extension with its own Node.js, so there
 is nothing else to install. LightBurn and MillMage each add their own
 extension. If your Claude account belongs to an organization, its admin can
-turn extensions off; the Extensions page then has no place to drop the file.
+turn extensions off; Claude Desktop then cannot install it.
 
 Claude Desktop starts the extension when it starts. If the application is
 closed or the check box is off, Claude reports that it cannot reach it; start
