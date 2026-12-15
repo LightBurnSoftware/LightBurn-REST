@@ -125,7 +125,14 @@ computer.
 
 ### ChatGPT desktop app and Codex
 
-Both read `~/.codex/config.toml`:
+The ChatGPT desktop app for Windows and macOS includes Codex, and both use the
+same MCP servers. In the app, open **Settings → MCP servers → Add server**,
+enter a name, choose **Streamable HTTP**, enter
+`http://localhost:19520/mcp`, save, and restart. Type `/mcp` in the composer to
+check that it is connected.
+
+The app, the Codex CLI and the IDE extension keep these servers in
+`~/.codex/config.toml`, which you can also edit by hand:
 
 ```toml
 [mcp_servers.lightburn]
