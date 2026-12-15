@@ -100,13 +100,14 @@ you need. See [Capabilities](capabilities.md) for the per-endpoint breakdown.
 | `state`   | Read-only machine and job state (status, position, units, events) |
 | `project` | Read-only project data (project, layers, cuts, material library) |
 | `upload`  | Submit files for import (`/api/file/upload`, `/api/file/open`) |
-| `project_write` | Change project data — currently cut settings (`POST /api/cuts/{index}`) |
+| `project_write` | Change project data: cut settings (`POST /api/cuts/{index}`), and moving, copying and deleting shapes (`POST /api/shapes/...`) |
 
 ## What the API is for
 
 - Reading application and machine state
 - Querying project and material information
 - Adjusting layer and operation cut settings
+- Moving, copying and deleting shapes
 - Submitting designs for import
 - Building companion apps, automation, and workflow integrations
 

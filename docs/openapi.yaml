@@ -346,7 +346,7 @@ components:
         z_offset: { type: number }
         z_per_pass: { type: number, description: Z movement applied per pass. }
         u_offset: { type: number, description: For machines with a U axis. }
-        angle_per_pass: { type: number, description: Scan angle rotation per pass, in degrees. }
+        angle_per_pass: { type: number, description: 'Scan angle rotation per pass, in degrees.' }
         kerf: { type: number }
         frequency:
           type: integer
@@ -398,10 +398,10 @@ components:
         override_timings:
           type: boolean
           description: Gate for the timing constants below.
-        laser_on_tc: { type: integer, description: Laser-on time constant, microseconds. }
-        laser_off_tc: { type: integer, description: Laser-off time constant, microseconds. }
-        end_tc: { type: integer, description: End time constant, microseconds. }
-        polygon_tc: { type: integer, description: Polygon time constant, microseconds. }
+        laser_on_tc: { type: integer, description: 'Laser-on time constant, microseconds.' }
+        laser_off_tc: { type: integer, description: 'Laser-off time constant, microseconds.' }
+        end_tc: { type: integer, description: 'End time constant, microseconds.' }
+        polygon_tc: { type: integer, description: 'Polygon time constant, microseconds.' }
         jump_speed: { type: number }
         min_jump_delay: { type: integer, description: Microseconds. }
         max_jump_delay: { type: integer, description: Microseconds. }
@@ -529,6 +529,102 @@ components:
           items:
             $ref: '#/components/schemas/CncCut'
 
+    Shape:
+      type: object
+      description: |
+        One shape. `id` names it while the project is open: undo and redo
+        keep it, a copy gets a new one, and reopening the project gives new
+        ones. Bounds are in mm, whatever the display units, in the frame the
+        request named with `coordinates`.
+      required: [id, type, layer_index, bounds, locked, hidden, selected]
+      properties:
+        id: { type: integer, minimum: 1 }
+        type:
+          type: string
+          enum: [path, ellipse, rect, text, polygon, star, dualstar, bitmap, barcode, braille, model, group]
+        name:
+          type: string
+          description: Set in the Layers & Objects dock; absent when the shape has none.
+        layer_index:
+          type: [integer, 'null']
+          description: The layer, as `/api/layers` reports it; null for a group.
+        bounds: { $ref: '#/components/schemas/ShapeBounds' }
+        locked: { type: boolean }
+        hidden: { type: boolean }
+        selected: { type: boolean }
+        in_array:
+          type: boolean
+          description: Present, and true, when the shape belongs to a virtual array.
+        child_count:
+          type: integer
+          description: Groups only.
+        children:
+          type: array
+          description: Groups only, and only from `GET /api/shapes/{id}`, nested in full.
+          items: { $ref: '#/components/schemas/Shape' }
+
+    ShapeBounds:
+      type: object
+      description: In mm. x and y are the corner with the lowest values in the frame; in `screen`, the bottom-left corner as seen.
+      properties:
+        x: { type: number }
+        y: { type: number }
+        width: { type: number }
+        height: { type: number }
+
+    ShapeAxes:
+      type: object
+      description: |
+        Which way each number of the answer's frame grows on screen. Always
+        right and up in `screen`; in `workspace` on LightBurn, left for an
+        origin on the right and down for an origin at the rear.
+      properties:
+        x: { type: string, enum: [right, left] }
+        y: { type: string, enum: [up, down] }
+
+    ShapeChange:
+      type: object
+      required: [ids]
+      description: |
+        `ids` names top-level shapes of the current page. For move and copy,
+        give `dx` and `dy` to move by an offset, or `x` and `y` to put the
+        shapes' combined bounding box there, with `origin` naming which point
+        of the box, as the user sees it, lands on it (default `center`, as for
+        uploads). `coordinates` picks the frame of `dx`, `dy`, `x`, `y` and
+        of the bounds in the answer.
+      properties:
+        ids:
+          type: array
+          minItems: 1
+          items: { type: integer, minimum: 1 }
+        coordinates:
+          type: string
+          enum: [workspace, screen]
+          default: workspace
+          description: See the `coordinates` query parameter of `GET /api/shapes`.
+        dx: { type: number, description: 'mm, along the frame''s x axis' }
+        dy: { type: number, description: 'mm, along the frame''s y axis' }
+        x: { type: number, description: mm }
+        y: { type: number, description: mm }
+        origin:
+          type: string
+          enum: [top-left, top-center, top-right, middle-left, center, middle-right, bottom-left, bottom-center, bottom-right]
+
+  parameters:
+    ShapeCoordinates:
+      name: coordinates
+      in: query
+      required: false
+      schema: { type: string, enum: [workspace, screen], default: workspace }
+      description: |
+        The frame of the bounds, in mm. `workspace`: the numbers on the rulers
+        and in the toolbar's X and Y fields, from the machine origin
+        (LightBurn) or the project origin (MillMage); on a machine whose
+        origin is on the right or at the rear, LightBurn draws that axis
+        mirrored, so x can grow to the left on screen. `screen`: from the
+        bottom-left corner of the workspace as drawn, x to the right and y
+        up, wherever the origin is. See the Shapes guide.
+
   responses:
     Unauthorized:
       description: Missing or invalid Bearer token
@@ -581,9 +677,9 @@ paths:
         | Wire string | Covers |
         |---|---|
         | `state` | Read-only machine and job state. `/api/status`, `/api/position`, `/api/jog/settings`, `/api/goto/saved`, `/api/units`, `/api/events`, `/api/events/poll`. |
-        | `project` | Read-only project data. `/api/project`, `/api/layers`, `/api/cuts`, `/api/cuts/{index}`, `/api/material-library`. |
+        | `project` | Read-only project data. `/api/project`, `/api/layers`, `/api/cuts`, `/api/cuts/{index}`, `/api/shapes`, `/api/shapes/{id}`, `/api/material-library`. |
         | `upload`  | Submit files for import. `/api/file/upload`, `/api/file/open`. |
-        | `project_write` | Change project data. `POST /api/cuts/{index}`. |
+        | `project_write` | Change project data. `POST /api/cuts/{index}`, `POST /api/shapes/move`, `/copy`, `/delete`. |
       security: []
       requestBody:
         required: true
@@ -634,7 +730,9 @@ paths:
       summary: Connection status
       description: |
         When no machine is attached, `connected` and the `supports_*` flags are
-        `false` and `device_name` still names the selected device profile. The
+        `false` and `device_name` still names the selected device profile.
+        `connected` is also always `false` for a device profile that never
+        talks to a machine, such as **No Machine**. The
         endpoint always answers — it does not fail or return an empty body
         because nothing is connected.
 
@@ -764,17 +862,27 @@ paths:
           required: false
           schema: { type: number }
           description: |
-            Optional X coordinate (workspace mm, workpiece origin) for the
-            anchor point of the imported shapes' bounding box. Must be paired
-            with `X-Position-Y`. When omitted, the import lands at the
+            Optional X coordinate (mm, in the frame `X-Coordinates` names)
+            for the anchor point of the imported shapes' bounding box. Must be
+            paired with `X-Position-Y`. When omitted, the import lands at the
             current view center (the default "drop point").
         - name: X-Position-Y
           in: header
           required: false
           schema: { type: number }
           description: |
-            Optional Y coordinate (workspace mm, workpiece origin). Must be
-            paired with `X-Position-X`.
+            Optional Y coordinate (mm, in the frame `X-Coordinates` names).
+            Must be paired with `X-Position-X`.
+        - name: X-Coordinates
+          in: header
+          required: false
+          schema: { type: string, enum: [workspace, screen], default: workspace }
+          description: |
+            The frame of `X-Position-X` and `X-Position-Y`. `workspace`: the
+            numbers on the rulers and in the toolbar's X and Y fields, from the
+            machine origin (LightBurn) or the project origin (MillMage).
+            `screen`: from the bottom-left of the workspace as drawn, x to the
+            right and y up, wherever the machine's origin is.
         - name: X-Origin
           in: header
           required: false
@@ -792,9 +900,10 @@ paths:
               - bottom-right
             default: center
           description: |
-            Which corner of the imported shapes' bounding box should be
-            anchored at (`X-Position-X`, `X-Position-Y`). Ignored unless
-            both position headers are present. Defaults to `center`.
+            Which corner of the imported shapes' bounding box, as the user
+            sees it on screen, should be anchored at (`X-Position-X`,
+            `X-Position-Y`). Ignored unless both position headers are
+            present. Defaults to `center`.
       requestBody:
         required: true
         content:
@@ -1201,6 +1310,266 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /api/shapes:
+    get:
+      summary: Top-level shapes of the current page
+      description: |
+        The objects the Layers & Objects dock shows at its top level, in
+        drawing order. A group gives its `child_count`; `GET
+        /api/shapes/{id}` returns its children. Requires `project`.
+      parameters:
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 1000, default: 500 }
+        - $ref: '#/components/parameters/ShapeCoordinates'
+      responses:
+        '200':
+          description: One page of shapes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  page: { type: integer, description: 'The current page, from 1.' }
+                  page_count: { type: integer }
+                  total: { type: integer, description: Top-level shapes on the page. }
+                  offset: { type: integer }
+                  coordinates: { type: string, enum: [workspace, screen] }
+                  axes: { $ref: '#/components/schemas/ShapeAxes' }
+                  shapes:
+                    type: array
+                    items: { $ref: '#/components/schemas/Shape' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/shapes/{id}:
+    get:
+      summary: One top-level shape, with a group's children
+      description: Requires `project`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - $ref: '#/components/parameters/ShapeCoordinates'
+      responses:
+        '200':
+          description: The shape
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Shape' }
+        '400':
+          description: The id is inside a group; the message names the group
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: No such shape, or it is on another page (the message says which)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/shapes/export:
+    post:
+      summary: Export shapes as SVG
+      description: |
+        The shapes as one SVG document, as **File → Export** writes it: in
+        mm, drawn as on screen, text as outlines, images embedded as PNG, and
+        each shape in its layer's color (stroked, or filled on a fill layer),
+        which an upload maps back to that layer. Variable text shows the
+        values it would output. Changes nothing. Requires `project`.
+
+        `bounds` is the shapes' combined box in the request's frame. To change
+        a shape's outline, export it with `coordinates: screen`, edit the SVG,
+        upload the result with `X-Coordinates: screen`, `X-Position-X` and
+        `X-Position-Y` set to `bounds.x` and `bounds.y`, and
+        `X-Origin: bottom-left`, then delete the original. Only top-level
+        shapes are addressable; exporting a group exports its children with
+        it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  minItems: 1
+                  items: { type: integer, minimum: 1 }
+                coordinates:
+                  type: string
+                  enum: [workspace, screen]
+                  default: workspace
+                  description: The frame `bounds` is in.
+            example: { ids: [2, 6], coordinates: screen }
+      responses:
+        '200':
+          description: The SVG and the shapes' combined bounds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ids:
+                    type: array
+                    items: { type: integer }
+                  bounds: { $ref: '#/components/schemas/ShapeBounds' }
+                  coordinates: { type: string, enum: [workspace, screen] }
+                  axes: { $ref: '#/components/schemas/ShapeAxes' }
+                  svg: { type: string, description: The SVG document. }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: An id is unknown or on another page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/shapes/move:
+    post:
+      summary: Move shapes
+      description: |
+        Moves the shapes together, as dragging them does. One undo step in
+        the application ("Move selection"). Requires `project_write`.
+
+        All or nothing: an unknown id, an id inside a group, a locked shape
+        or text on a path refuses the whole request and nothing moves. Only
+        top-level shapes are addressable; to change part of a group, export
+        it with `/api/shapes/export`, upload an edited copy and delete the
+        old group.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShapeChange' }
+            example: { ids: [2, 3], x: 100, y: 50, origin: bottom-left }
+      responses:
+        '200':
+          description: The shapes, with their new bounds in the request's frame
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  coordinates: { type: string, enum: [workspace, screen] }
+                  axes: { $ref: '#/components/schemas/ShapeAxes' }
+                  shapes:
+                    type: array
+                    items: { $ref: '#/components/schemas/Shape' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: An id is unknown or on another page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: A shape is locked or is text on a path, or the user is mid-drag on the canvas
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/shapes/copy:
+    post:
+      summary: Copy shapes
+      description: |
+        Copies the shapes, as Edit > Duplicate does, and places the copies
+        when `dx`/`dy` or `x`/`y` are given; without them the copies sit on
+        the originals. The copy and its placement are one undo step
+        ("Duplicate selection"). Copies are unlocked, as in the application.
+        All or nothing, as for move. Requires `project_write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShapeChange' }
+            example: { ids: [2], dx: 0, dy: 40 }
+      responses:
+        '200':
+          description: The copies, with their new ids, bounds in the request's frame
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  coordinates: { type: string, enum: [workspace, screen] }
+                  axes: { $ref: '#/components/schemas/ShapeAxes' }
+                  shapes:
+                    type: array
+                    items: { $ref: '#/components/schemas/Shape' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: An id is unknown or on another page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: Text on a path with a placement, or the user is mid-drag on the canvas
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/shapes/delete:
+    post:
+      summary: Delete shapes
+      description: |
+        Deletes the shapes, as the Delete key does. One undo step ("Delete
+        selection"): undo brings them back with the same ids. Locked shapes
+        refuse the whole request. Requires `project_write`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  minItems: 1
+                  items: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The ids deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted:
+                    type: array
+                    items: { type: integer }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: An id is unknown or on another page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: A shape is locked, or the user is mid-drag on the canvas
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
   /api/overlay:
     get:
       summary: Camera overlay image
@@ -1380,7 +1749,7 @@ paths:
         | `overrides` | On change | `Overrides` |
         | `aux` | On change | `AuxState` |
         | `connection` | On change | `ConnectionStatus` |
-        | `file_imported` | After `/api/file/upload` or `/api/file/open` | `{"success": bool, "error"?: string}` |
+        | `file_imported` | After `/api/file/upload` or `/api/file/open` | `{"success": bool, "error"?: string, "shape_ids"?: [integer]}`; `shape_ids` lists the top-level shapes an upload added (see `/api/shapes`) |
 
         The stream opens with a `:connected` comment, and a `:keepalive`
         comment is sent every 30 seconds.
