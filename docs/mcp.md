@@ -72,6 +72,14 @@ Setting this up takes more steps than on the same computer: each assistant has
 its own place for the address and the header, shown below. The REST API's
 paired secrets do not work here; MCP clients can only send a fixed header.
 
+!!! warning "Do not put the endpoint on the internet"
+    Do not make the endpoint reachable from the internet through a tunnel or a
+    reverse proxy, such as ngrok, Cloudflare Tunnel or a web server on the same
+    computer. These pass each request on from the same computer, so the
+    application treats it as a local request and asks for no token. Anyone who
+    finds the address could then change your cut settings, and open or import
+    any file on the computer.
+
 ## Connecting an assistant
 
 Assistants differ in how they add an MCP server. Each example uses LightBurn on
@@ -225,7 +233,8 @@ From another computer, add `headers:` with `Authorization: "Bearer <token>"`.
 
 ChatGPT and Claude on the web, and the Gemini app, reach MCP servers only from
 their providers' servers, which cannot reach your computer. They cannot use the
-endpoint, with or without the bridge.
+endpoint, with or without the bridge. Do not open it to the internet for them:
+see the warning under [From another computer](#from-another-computer).
 
 ## Tools
 
