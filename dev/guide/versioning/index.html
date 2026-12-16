@@ -815,10 +815,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#discovering-the-version-proposed" class="md-nav__link">
+  <a href="#discovering-the-version" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Discovering the version <em>(proposed)</em>
+        Discovering the version
       </span>
     </span>
   </a>
@@ -1410,10 +1410,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#discovering-the-version-proposed" class="md-nav__link">
+  <a href="#discovering-the-version" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Discovering the version <em>(proposed)</em>
+        Discovering the version
       </span>
     </span>
   </a>
@@ -1547,11 +1547,11 @@
 
 <h1 id="versioning">Versioning<a class="headerlink" href="#versioning" title="Anchor link to this section">&para;</a></h1>
 <blockquote>
-<p><strong>Status: planned — not yet implemented.</strong>
-This page describes the versioning model LightBurn Software intends to
-introduce. The current API does <strong>not</strong> yet expose a version negotiation
-mechanism. The specification is published at <code>1.0.0</code> as a baseline. Details
-below marked <em>(proposed)</em> are subject to change before they ship.</p>
+<p><strong>Status: in effect from API 1.0.</strong>
+The API is versioned and stable from version 1.0, which shipped in
+LightBurn 2.2.01. The principles below apply from that version on. From 1.1
+the running version can be queried; version negotiation is still
+<em>(proposed)</em> and subject to change before it ships.</p>
 </blockquote>
 <h2 id="why-versioning">Why versioning<a class="headerlink" href="#why-versioning" title="Anchor link to this section">&para;</a></h2>
 <p>The REST API evolves alongside LightBurn and MillMage. Endpoints, request and
@@ -1559,7 +1559,7 @@ response shapes, authentication, and available functionality may change between
 application releases. Versioning gives integrators a stable contract to build
 against and a predictable path when things change.</p>
 <h2 id="principles">Principles<a class="headerlink" href="#principles" title="Anchor link to this section">&para;</a></h2>
-<p>These commitments will hold once versioning ships:</p>
+<p>These commitments hold from API 1.0:</p>
 <ul>
 <li><strong>The specification is the contract.</strong> Each API version corresponds to a
   published <code>openapi.yaml</code>. If it isn't documented, it isn't part of the version.</li>
@@ -1568,7 +1568,9 @@ against and a predictable path when things change.</p>
     fields, changed semantics, stricter validation).</li>
 <li><strong>Minor</strong> — backward-compatible additions (new endpoints, new optional
     fields, new enum values).</li>
-<li><strong>Patch</strong> — documentation clarifications and fixes with no behavioural change.</li>
+<li><strong>Patch</strong> — documentation clarifications and fixes with no behavioural change.
+    Patch numbers version the documentation only (<code>openapi.yaml</code> <code>info.version</code>
+    and this repository's tags); the API itself reports <code>major.minor</code>.</li>
 <li><strong>Additive changes are not breaking.</strong> Clients must ignore unknown fields and
   tolerate new enum values, so minor versions don't break them.</li>
 <li><strong>Deprecate before removal.</strong> Functionality slated for removal is marked
@@ -1602,15 +1604,47 @@ open decisions. This section will be updated when they are settled.</p>
     S -- yes --&gt; H[Serve that version's contract]
     S -- no --&gt; E["Error: unsupported version&lt;br/&gt;(lists supported versions)"]
     D --&gt; H</code></pre>
-<h2 id="discovering-the-version-proposed">Discovering the version <em>(proposed)</em><a class="headerlink" href="#discovering-the-version-proposed" title="Anchor link to this section">&para;</a></h2>
-<p>A lightweight, unauthenticated way to discover the running API version (for
-example a <code>version</code> field on an existing metadata response, or a dedicated
-endpoint) is planned so clients can adapt at runtime. Not yet available.</p>
+<h2 id="discovering-the-version">Discovering the version<a class="headerlink" href="#discovering-the-version" title="Anchor link to this section">&para;</a></h2>
+<p>From API 1.1, <code>GET /api/version</code> returns the running API version, the product
+and the application version:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lightburn"</span><span class="p">,</span><span class="w"> </span><span class="nt">"app_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.00"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>It needs no token and works before pairing, so check it first. Compare
+<code>api_version</code>, not <code>app_version</code>.</p>
+<blockquote>
+<p><strong>404 means API 1.0.</strong> API 1.0, the initial release, predates this endpoint.
+A released version that returns 404 for <code>GET /api/version</code> serves API 1.0
+(LightBurn 2.2.01).</p>
+</blockquote>
 <h2 id="relationship-to-application-versions">Relationship to application versions<a class="headerlink" href="#relationship-to-application-versions" title="Anchor link to this section">&para;</a></h2>
 <p>The API version is <strong>not</strong> the LightBurn or MillMage application version. One
 application release may ship a given API version; a later release may keep the
-same API version (no contract change) or introduce a new one. The mapping will
-be recorded in <a href="../../CHANGELOG/"><code>../CHANGELOG.md</code></a>.</p>
+same API version (no contract change) or introduce a new one. The mapping is
+recorded here and in <a href="../../CHANGELOG/"><code>../CHANGELOG.md</code></a>:</p>
+<table>
+<thead>
+<tr>
+<th>API version</th>
+<th>LightBurn</th>
+<th>MillMage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>2.2.01</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>2.3</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<p>MillMage is covered from API 1.1. No stable MillMage release served the API
+before MillMage 1.0; its pre-release builds tracked the API as it changed and
+are not covered by any version guarantee.</p>
 <h2 id="guidance-for-integrators">Guidance for integrators<a class="headerlink" href="#guidance-for-integrators" title="Anchor link to this section">&para;</a></h2>
 <ul>
 <li><strong>Test against the versions you support</strong>, and state them (e.g. "compatible
@@ -1622,13 +1656,14 @@ be recorded in <a href="../../CHANGELOG/"><code>../CHANGELOG.md</code></a>.</p>
   guarantee and may change without notice.</li>
 </ul>
 <h2 id="current-state-concretely">Current state, concretely<a class="headerlink" href="#current-state-concretely" title="Anchor link to this section">&para;</a></h2>
-<p>Until versioning ships:</p>
 <ul>
-<li>There is one published specification, <code>1.0.0</code>.</li>
+<li>The current specification is <code>1.1.0</code> (<code>openapi.yaml</code> <code>info.version</code>).</li>
 <li>No version header or path prefix is required or honoured.</li>
-<li>Treat the current API as <strong>pre-stable</strong>: it may change between application
-  releases without a version bump. Pin your testing to the application versions
-  you support.</li>
+<li><code>GET /api/version</code> reports the running API version (1.1 and later).</li>
+<li>Each documentation release is tagged <code>vMAJOR.MINOR.PATCH</code> in this
+  repository; <code>v1.0.0</code> is the API 1.0 documentation.</li>
+<li>Breaking changes are made only in a new major version, and are recorded in
+  the changelog.</li>
 </ul>
 
 

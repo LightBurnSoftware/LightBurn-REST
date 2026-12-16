@@ -1509,7 +1509,9 @@ runs asynchronously.</p>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">req</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>   <span class="c1"># {"status": "accepted", ...}</span>
 </code></pre></div>
 <p>The <code>X-Filename</code> extension selects the loader/translator, so set it to match the
-payload (<code>.svg</code>, <code>.dxf</code>, <code>.lbrn2</code>, …).</p>
+payload (<code>.svg</code>, <code>.dxf</code>, <code>.lbrn2</code>, …). Send a bare filename: only the last path
+component is used, and an empty name, <code>.</code> or <code>..</code> becomes <code>upload.lbrn2</code>. The
+<code>filename</code> in the <code>202</code> response is the name actually used.</p>
 <h3 id="placement-headers-apifileupload-only">Placement headers (<code>/api/file/upload</code> only)<a class="headerlink" href="#placement-headers-apifileupload-only" title="Anchor link to this section">&para;</a></h3>
 <p>By default the import lands at the current view center. To anchor it at a
 specific workspace coordinate:</p>

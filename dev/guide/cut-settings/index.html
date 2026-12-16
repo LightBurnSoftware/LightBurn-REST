@@ -1776,11 +1776,17 @@ counts are per cut setting, across every page of the project, so a normal cut
 and an image cut sharing one layer are reported separately. The per-layer count
 cannot distinguish them: put a vector shape and an image both on C00 and the
 layer reports <code>shape_count: 2</code>, while the two cut entries each report <code>1</code>.</p>
-<p>Each normal cut reports its base layer in <code>mode</code> and <code>params</code>
+<p>Each normal cut reports its base layer in <code>sub_name</code>, <code>mode</code> and <code>params</code>
 (<code>LaserCutParams</code>: speed, power, passes, frequency, …). Any additional
 sub-layers are in <code>sub_layers</code>, each with its own <code>index</code> (starting at <code>1</code>;
 the base layer is <code>0</code>), <code>name</code>, <code>enabled</code>, <code>mode</code> and <code>params</code>. The base layer
 is not repeated in <code>sub_layers</code>.</p>
+<p><code>mode</code> is the cut type name the project file uses, lowercased: <code>cut</code>, <code>scan</code>,
+<code>offset</code>, <code>pattern</code>, <code>image</code> or <code>tool</code>. A type the API does not name, such as
+the deprecated Scan+Cut mode in old files, reports <code>invalid</code>.</p>
+<p><code>hidden</code> is the cut's Show checkbox, inverted. Show is set per cut in
+LightBurn, so a normal and an image cut on the same layer can differ;
+<code>hidden</code> on <code>GET /api/layers</code> is derived from the layer's cuts.</p>
 <h4 id="galvo-or-gantry">Galvo or gantry<a class="headerlink" href="#galvo-or-gantry" title="Anchor link to this section">&para;</a></h4>
 <p>Every entry carries a <code>profile</code>. On <code>kind: "normal"</code> cuts it also tells you
 which machine block is present inside <code>params</code>:</p>
@@ -1867,7 +1873,9 @@ operation is assigned to (<code>0</code> means unused). Operations run in list o
 there is no <code>priority</code> either.</p>
 <p>Each operation reports:</p>
 <ul>
-<li><code>operation</code> — the operation type (<code>profile</code>, <code>pocket</code>, <code>vcarve</code>, …).</li>
+<li><code>operation</code> — the operation type, as the name the project file uses,
+  lowercased (<code>profile</code>, <code>pocket</code>, <code>restpocket</code>, <code>v-carving</code>, …). See
+  <code>CncCut.operation</code> in <a href="../openapi.yaml"><code>openapi.yaml</code></a> for the full list.</li>
 <li><code>tool</code> — the assigned tool's name, diameter, feed/plunge rates and spindle
   RPM.</li>
 <li><code>settings</code> — every stored property of the operation, keyed by name (e.g.
@@ -1968,7 +1976,8 @@ change; everything else is left as it is.</p>
 <h3 id="what-can-be-changed">What can be changed<a class="headerlink" href="#what-can-be-changed" title="Anchor link to this section">&para;</a></h3>
 <p><strong>LightBurn, <code>kind: "normal"</code> cuts:</strong></p>
 <ul>
-<li><code>name</code>, <code>enabled</code>, <code>mode</code> (<code>cut</code>, <code>scan</code> or <code>offset</code>)</li>
+<li><code>name</code>, <code>enabled</code>, <code>sub_name</code>, <code>mode</code> (<code>cut</code>, <code>scan</code> or <code>offset</code>;
+  <code>pattern</code> is reported but can't be set)</li>
 <li><code>params</code> — any <code>LaserCutParams</code> field, plus at most one machine block</li>
 <li><code>params.galvo</code> or <code>params.gantry</code> — must match the entry's <code>profile</code></li>
 <li>cut-level: <code>negative</code>, <code>pass_through</code>, <code>enable_cleanup</code>,
