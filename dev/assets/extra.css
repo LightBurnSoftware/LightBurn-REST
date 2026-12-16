@@ -1,0 +1,10 @@
+:root>*:not([data-md-color-scheme=slate]) {
+    --bright-accent: #eb2227;
+    --md-primary-fg-color: #A11D2D;
+    --md-primary-fg-color--light: #D12129;
+    --md-primary-fg-color--dark: #701625;
+
+    --md-accent-fg-color: #D12129;
+    --md-accent-fg-color--transparent: #D121291a;
+
+}

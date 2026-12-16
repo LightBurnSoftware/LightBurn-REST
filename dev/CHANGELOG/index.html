@@ -1,0 +1,2124 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the LightBurn and MillMage REST API">
+      
+      
+        <meta name="author" content="LightBurn Software">
+      
+      
+        <link rel="canonical" href="https://apidocs.lightburnsoftware.com/dev/CHANGELOG/">
+      
+      
+      
+      
+        <link rel="prev" href="../guide/openapi.yaml">
+      
+      
+        <link rel="next" href="../API-EULA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Changelog - LightBurn / MillMage REST API</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="LightBurn &#x2f; MillMage REST API" class="md-header__button md-logo" aria-label="LightBurn / MillMage REST API" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="LightBurn / MillMage REST API">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LightBurn / MillMage REST API
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/LightBurnSoftware/LightBurn-REST" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LightBurnSoftware/LightBurn-REST
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guide/overview/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guide/api-reference/" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="././" class="md-tabs__link">
+        
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../API-EULA/" class="md-tabs__link">
+          
+  
+  Legal & policy
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="LightBurn &#x2f; MillMage REST API" class="md-nav__button md-logo" aria-label="LightBurn / MillMage REST API" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="LightBurn / MillMage REST API">
+
+    </a>
+    LightBurn / MillMage REST API
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LightBurnSoftware/LightBurn-REST" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LightBurnSoftware/LightBurn-REST
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Authentication
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Capabilities
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/uploading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Uploading
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/cut-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shapes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI assistants (MCP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Versioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/deprecations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deprecations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Endpoint index
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Full reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/openapi.yaml" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  openapi.yaml
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unreleased
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed (breaking)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unreleased
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-breaking_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed (breaking)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clarified" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clarified
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Safety &amp; policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-initial-public-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.0 — Initial public release
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0 — Initial public release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Specification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legal-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Legal &amp; policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Legal & policy
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Legal & policy
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API-EULA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API EULA
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SAFETY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Safety
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../POLICY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Policy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CERTIFICATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DISCLOSURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Disclosure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NOTICE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notice
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unreleased
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed (breaking)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unreleased
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Added
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed-breaking_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed (breaking)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clarified" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clarified
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Safety &amp; policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-initial-public-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.0 — Initial public release
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0 — Initial public release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Specification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legal-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Legal &amp; policy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Anchor link to this section">&para;</a></h1>
+<p>This changelog records changes to the LightBurn / MillMage REST API
+documentation and specification. Dates use ISO 8601.</p>
+<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Anchor link to this section">&para;</a></h2>
+<p>Cut settings coverage. <code>GET /api/cuts</code> previously reported 16 of the roughly
+75 settings the application's cut-settings editors write; this release closes
+that gap and restructures the payload so clients can tell which settings apply
+to the attached machine. LightBurn only — MillMage is unchanged.</p>
+<p>The API is still pre-stable (see <code>docs/versioning.md</code>), so the breaking
+changes below ship without a version bump.</p>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><code>/mcp</code>, a built-in MCP endpoint for AI assistants on the App API ports,
+  turned on with <strong>Settings → Extensions → Allow AI Assistants (MCP)</strong>. It
+  offers the four app capabilities as MCP tools, never machine control.
+  Callers on other computers need network access and the network token shown
+  in the same panel. Guide: <code>docs/mcp.md</code>.</li>
+<li><strong>Add to Claude Desktop</strong> (Windows and macOS), beside the MCP check box:
+  the application builds a Claude Desktop extension (<code>.mcpb</code>) for itself and
+  opens it in Claude Desktop (macOS), or shows it in a file window, ready to
+  drag onto Claude Desktop's Extensions page (Windows). No Python, Node.js or
+  config file needed.</li>
+<li><code>examples/mcp-bridge/</code>, a standard-library Python script that connects
+  Claude Desktop on another computer, or another assistant that only starts
+  local programs, to the endpoint.</li>
+<li>Shapes: <code>GET /api/shapes</code> and <code>GET /api/shapes/{id}</code> (<code>project</code>) list the
+  current page's top-level shapes with session ids and bounds;
+  <code>POST /api/shapes/move</code>, <code>/copy</code> and <code>/delete</code> (<code>project_write</code>) change them,
+  one undo step per request, all or nothing. Positions come in two frames,
+  chosen with <code>coordinates</code>: <code>workspace</code> (the rulers' numbers, the default)
+  or <code>screen</code> (bottom-left of the canvas as drawn, x right, y up). MCP gets
+  the same as <code>get_shapes</code>, <code>move_shapes</code>, <code>copy_shapes</code> and
+  <code>delete_shapes</code>, always in <code>screen</code>. Guide: <code>docs/shapes.md</code>.</li>
+<li><code>POST /api/shapes/export</code> (<code>project</code>): top-level shapes as one SVG document,
+  as File → Export writes it, with their combined bounds. With an upload and a
+  delete, a client can change a shape's outline or part of a group. MCP gets
+  the same as <code>export_shapes</code>, which refuses an SVG over 1 MB.</li>
+<li><code>shape_ids</code> in the <code>file_imported</code> event: the top-level shapes an upload
+  added.</li>
+<li><code>X-Coordinates</code> on <code>/api/file/upload</code>: <code>screen</code> puts <code>X-Position-X/Y</code> in
+  the screen frame.</li>
+<li><code>profile</code> on every LightBurn cut entry: <code>galvo</code>, <code>gantry</code> or <code>unknown</code>.
+  Derived from the selected device profile, so it is correct with no machine
+  physically connected.</li>
+<li><code>params.galvo</code> — 14 galvo-only settings: the timing constants
+  (<code>laser_on_tc</code>, <code>laser_off_tc</code>, <code>end_tc</code>, <code>polygon_tc</code>) and their
+  <code>override_timings</code> gate, jump settings, dot delays, and wobble.</li>
+<li><code>params.gantry</code> — 23 gantry-only settings: air assist, cut-through, lead
+  in/out, PPI, dot mode, constant power, overcut and U-axis offset.</li>
+<li>Roughly 20 further <code>LaserCutParams</code> fields that apply to both machines,
+  including <code>z_per_pass</code>, <code>angle_per_pass</code>, <code>scan_opt</code>, <code>angle</code>, <code>interval</code>,
+  <code>ramp_length</code>, <code>perforate</code> / <code>perf_len</code> / <code>perf_skip</code>, <code>overscan</code>,
+  <code>flood_fill</code>, <code>auto_rotate</code> and the <code>default_*</code> flags.</li>
+<li><code>override_frequency</code> — the gate that decides whether <code>frequency</code> is applied
+  at all.</li>
+<li>Cut-level fields: <code>negative</code>, <code>pass_through</code>, <code>enable_cleanup</code>,
+  <code>sort_within_layer</code>, a <code>tabs</code> object, and <code>global_passes</code> on galvo.</li>
+<li><code>in_use</code> and <code>shape_count</code> on every LightBurn cut entry. Counted per cut
+  setting across every page, so a normal and an image cut sharing a layer are
+  reported separately — which the per-layer count in <code>GET /api/layers</code> cannot
+  do. MillMage entries already carried <code>shape_count</code>.</li>
+<li><code>cells_per_inch</code>, <code>halftone_angle</code> and <code>link_dpi_to_interval</code> on image cuts.</li>
+</ul>
+<h3 id="changed-breaking">Changed (breaking)<a class="headerlink" href="#changed-breaking" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><code>X-Origin</code> names the corner as the user sees it. On a LightBurn machine
+  whose origin is on the right or at the rear, it used to name the mirrored
+  corner: <code>top-left</code> placed the top-right corner as seen.</li>
+<li>On MillMage, <code>X-Position-X/Y</code> count from the project origin, as the
+  toolbar's X and Y fields do; they ignored the project origin before.</li>
+<li><code>LaserCutParams</code> now nests a machine-specific block. Exactly one of
+  <code>params.galvo</code> / <code>params.gantry</code> is present, matching the entry's <code>profile</code>;
+  the other machine's values remain stored in the project but are not
+  reported. Clients reading machine-specific settings must look inside the
+  block.</li>
+<li><code>POST /api/cuts/{index}</code> rejects the machine block that doesn't match
+  <code>profile</code> with <code>400</code>, rather than ignoring it. Sending <code>global_passes</code> to a
+  gantry device is likewise a <code>400</code>.</li>
+<li><code>start_delay</code> and <code>end_delay</code> moved into the machine blocks. They share
+  storage but mean different things — dot delays on a galvo, pauses on a
+  gantry — so they are now named per block rather than appearing once with an
+  ambiguous meaning.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><code>frequency</code> was reported without <code>override_frequency</code>, so a client could not
+  tell whether a layer applied its frequency or inherited the device default,
+  and <code>POST</code>ing <code>frequency</code> could silently have no effect because the gate
+  stayed false.</li>
+<li><code>global_passes</code> was not reported at all. On a galvo it repeats the entire
+  sub-layer stack, so a client computing total passes from the response was
+  low by that factor.</li>
+<li><code>connected</code> on <code>GET /api/status</code> (and the <code>connection</code> event) was <code>true</code>
+  for device profiles that never talk to a machine, such as <strong>No Machine</strong>.
+  It is now <code>false</code> for them, as documented.</li>
+</ul>
+<h2 id="unreleased_1">Unreleased<a class="headerlink" href="#unreleased_1" title="Anchor link to this section">&para;</a></h2>
+<p>Specification synchronised with the current LightBurn / MillMage
+implementation. The API is still pre-stable (see <code>docs/versioning.md</code>), so the
+breaking changes below ship without a version bump.</p>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><code>GET /api/overlay</code> — the camera overlay drawn on the workspace, as a PNG —
+  and <code>GET /api/overlay/metadata</code> for its size, workspace placement and a
+  <code>revision</code> change token. LightBurn only; MillMage returns <code>404</code>. Reading
+  either endpoint never causes the application to capture a new frame; both
+  return only what is already in memory.</li>
+<li><code>distance_units</code> (<code>mm</code> / <code>in</code>) on <code>GET /api/units</code>, <code>GET /api/jog/settings</code>
+  and the <code>settings</code> event, alongside <code>units</code>.</li>
+<li><code>in/s</code> added to the <code>units</code> enum.</li>
+<li>Multiple instances section describing which running copy serves the port and
+  what that means for a paired secret (<code>docs/overview.md</code>, spec description).</li>
+<li><code>project_write</code> capability, requested through <code>POST /api/connect</code>.</li>
+<li><code>POST /api/cuts/{index}</code> — partial update of one cut setting (LightBurn) or
+  operation (MillMage). Validated as a whole, applied as a single undo step,
+  and returns <code>409</code> while the cut settings / operation editor is open.</li>
+<li><code>LaserCutParams</code> schema shared by a cut's base layer and its sub-layers,
+  adding dual-source (<code>min_power_2</code>, <code>max_power_2</code>, <code>laser1_enabled</code>,
+  <code>laser2_enabled</code>), <code>alt_source</code>, <code>q_pulse_width</code> and <code>fiber_pulse_width</code>.
+  Image cuts gain the source and pulse fields too.</li>
+<li>Full sub-layer entries in <code>LaserCut.sub_layers</code>: <code>index</code>, <code>name</code>, <code>enabled</code>,
+  <code>mode</code> and <code>params</code>.</li>
+<li><code>device.laser</code> on <code>GET /api/project</code> (LightBurn): controller, galvo,
+  flying galvo, UV, source count, MOPA and fiber flags.</li>
+<li><code>CncCut.shape_count</code>, <code>CncCut.settings</code> (every stored operation property)
+  and <code>CncCut.shared_fields</code>.</li>
+<li><code>vcarve</code> and <code>vcarve_clear</code> values for <code>CncCut.operation</code>.</li>
+</ul>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><code>units</code> reported <code>mm/s</code> whenever the application's control units were set to
+  <code>in/sec</code> or to either mixed mode (inch distances with metric speeds). A
+  client converting on the reported unit was wrong by a factor of 25.4 — the
+  same class of error corrected in the Inkscape examples last release. <code>units</code>
+  is now strictly the speed unit and always accurate; the distance unit moved
+  to the new <code>distance_units</code> field.</li>
+<li><code>cut.index</code> on <code>GET /api/material-library</code> entries was <code>0</code>, which looked
+  like a valid <code>/api/cuts</code> position. Library entries have no position in the
+  cut list, so <code>index</code> and <code>layer_index</code> are now both <code>-1</code>.</li>
+<li><code>POST /api/cuts/{index}</code> returned <code>409</code> instead of <code>404</code> for an
+  out-of-range index while the cut editor was open.</li>
+<li>The state endpoints (<code>/api/status</code>, <code>/api/position</code>, <code>/api/jog/settings</code>,
+  <code>/api/units</code>, <code>/api/events/poll</code>) returned empty objects when no machine was
+  attached, and for a moment after the application started. They now always
+  answer: <code>connected</code> is <code>false</code>, and settings and units report real values.</li>
+</ul>
+<h3 id="changed-breaking_1">Changed (breaking)<a class="headerlink" href="#changed-breaking_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>The <code>project</code> capability now also grants the camera overlay endpoints.
+  Existing tokens holding <code>project</code> gain access to camera imagery without
+  re-pairing, so a token issued before this release can read a picture of the
+  user's machine area. Integrators requesting <code>project</code> should say so in their
+  own documentation.</li>
+<li><code>CncCut</code> no longer has <code>layer_index</code> or <code>priority</code> — operations attach to
+  shapes and run in list order (<code>index</code>).</li>
+<li><code>CncCut</code> no longer has top-level <code>vacuum</code> and <code>coolant</code>; they are now keys in
+  <code>CncCut.settings</code>.</li>
+<li><code>LaserCut.sub_layers</code> items no longer have the top-level <code>speed</code>,
+  <code>max_power</code> and <code>z_offset</code> fields; these are now in each item's <code>params</code>.</li>
+</ul>
+<h3 id="clarified">Clarified<a class="headerlink" href="#clarified" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Units: positions and the <code>/api/project</code> <code>workspace</code> are always in mm;
+  MillMage operation <code>settings</code> are always mm and mm/s. LightBurn cut values
+  and the MillMage <code>tool</code> block use display units, read from <code>units</code> and
+  <code>distance_units</code>. <code>/api/project</code> <code>units.distance</code> is a translated UI label
+  for display only, not for conversion.</li>
+<li><code>GET /api/status</code> answers with <code>connected: false</code> rather than failing when
+  no machine is attached.</li>
+<li><code>connected</code> reports whether a device link is open at that moment, not
+  whether the laser is available. Ruida and some other non-GCode controllers
+  open the link just in time and close it afterwards, so <code>connected</code> is
+  <code>false</code> at rest for a healthy machine and toggles around activity. How long
+  a link is held open varies by controller and by how the device is
+  connected. It is not a presence or health check
+  (<code>GET /api/status</code>, the <code>connection</code> event, <code>docs/api-reference.md</code>).</li>
+<li><code>POST /api/file/open</code> is served by the application's own API surface only.</li>
+<li>The <strong>Show Secret…</strong> button appears only while network access is enabled,
+  and the dialog is <strong>Manage API Security</strong> (<code>docs/authentication.md</code>).</li>
+<li>Connection refused and <code>401</code> mean different things; the authentication
+  failure table now distinguishes them. The API reference's auth convention
+  had kept listing an off-machine request as a <code>401</code> cause — verified against
+  a running instance: with network access off the connection is refused at the
+  TCP layer and no HTTP response is produced.</li>
+<li><code>profile</code> on a LightBurn cut entry implies a <code>params.galvo</code> / <code>params.gantry</code>
+  block only on <code>kind: "normal"</code> entries. Image cuts carry a <code>profile</code> too but
+  never a machine block, so the previous wording was wrong for half a default
+  63-entry list (<code>docs/cut-settings.md</code>, <code>docs/api-reference.md</code>,
+  <code>GET /api/cuts</code>, <code>LaserCut.profile</code>).</li>
+<li><code>JobState.progress</code> is optional — absent while idle and on controllers that
+  can't report progress.</li>
+<li>On Ruida controllers <code>JobState.state</code> is always <code>idle</code> and <code>progress</code> is
+  never present — while the job file is sent and while the machine cuts. The
+  controller runs the job on its own once it has the file, and the application
+  doesn't track it. The previous wording said Ruida reported file-transfer
+  progress; that never reaches the API (<code>JobState</code>, <code>docs/api-reference.md</code>).</li>
+<li><code>Position</code> omits any axis the controller doesn't report.</li>
+<li><code>GET /api/project</code> returns only <code>filename</code>, <code>modified</code> and <code>shape_count</code>
+  when no project is loaded.</li>
+<li><code>GET /api/cuts</code> on LightBurn is a fixed-size list (30 cut layers, 2 tool
+  layers, 1 internal cut, 30 image cuts); on MillMage it is the operation list
+  in order.</li>
+<li><code>GET /api/events</code> opens with a <code>:connected</code> comment; "on change" events
+  aren't replayed to new subscribers, so poll once after connecting. The event
+  table now names each event's <code>data</code> schema. A <code>401</code> has an empty body.</li>
+<li><code>POST /api/file/open</code> reports its result through the <code>file_imported</code> event.</li>
+<li>That result is reliable only for native project files (<code>.lbrn</code> / <code>.lbrn2</code>,
+  <code>.mage</code>). Opening a template or any other format — SVG, DXF, images —
+  reports <code>success: false</code> even when the file opened correctly, verified
+  against a running instance. Confirm those opens with <code>GET /api/project</code>
+  instead (<code>POST /api/file/open</code>, <code>docs/uploading.md</code>,
+  <code>docs/api-reference.md</code>).</li>
+</ul>
+<h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>New cut settings guide (<code>docs/cut-settings.md</code>).</li>
+<li>Capabilities, API reference, overview, README, getting started and
+  uploading guides updated for <code>project_write</code>, units and event behaviour.</li>
+</ul>
+<h3 id="safety-policy">Safety &amp; policy<a class="headerlink" href="#safety-policy" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Clarified operator responsibility for reviewing and verifying API-modified
+  job settings and operational parameters before machine operation
+  (<code>SAFETY.md</code>, <code>API-EULA.md</code>, <code>POLICY.md</code>, <code>docs/overview.md</code>).</li>
+<li>Renamed the README's scope section to Intended Use and linked safety guidance.</li>
+<li>Expanded responsible-disclosure coverage for unauthorized access, capability
+  bypasses/escalation, secret or token exposure, and unexpected parameter changes
+  (<code>DISCLOSURE.md</code>).</li>
+<li>Named a reporting channel for documentation feedback, which the policy
+  invited without saying where to send it. Ordinary documentation errors,
+  ambiguities and API questions go to repository issues; security concerns and
+  documentation errors affecting safe machine operation stay private
+  (<code>README.md</code>, <code>POLICY.md</code>, <code>DISCLOSURE.md</code>).</li>
+<li>Simplified the examples' GPL-3.0 licensing explanation without changing the
+  MIT default or per-subdirectory licenses (<code>examples/README.md</code>).</li>
+</ul>
+<h3 id="examples">Examples<a class="headerlink" href="#examples" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Inkscape extensions: read the <code>/api/project</code> workspace size as mm. They
+  previously converted it from the display units, which produced a workspace
+  25.4× too large when LightBurn / MillMage was set to inches.</li>
+</ul>
+<h2 id="10-initial-public-release">1.0 — Initial public release<a class="headerlink" href="#10-initial-public-release" title="Anchor link to this section">&para;</a></h2>
+<p>First public release of the API specification and documentation.</p>
+<h3 id="specification">Specification<a class="headerlink" href="#specification" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Published the OpenAPI specification (<code>docs/openapi.yaml</code>) covering the
+  <code>state</code>, <code>project</code>, and <code>upload</code> capabilities.</li>
+<li>Added a rendered API reference viewer (<code>docs/index.html</code>, Redoc).</li>
+</ul>
+<h3 id="documentation_1">Documentation<a class="headerlink" href="#documentation_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>API overview and conceptual model (<code>docs/overview.md</code>).</li>
+<li>Getting started guide — pairing, token derivation, first call
+  (<code>docs/getting-started.md</code>).</li>
+<li>Authentication reference — pairing and the HMAC-SHA256 token scheme
+  (<code>docs/authentication.md</code>).</li>
+<li>Capabilities reference — scopes and the endpoints each grants
+  (<code>docs/capabilities.md</code>).</li>
+<li>File upload and placement guide (<code>docs/uploading.md</code>).</li>
+<li>Human-readable API reference index (<code>docs/api-reference.md</code>).</li>
+<li>Versioning model (<code>docs/versioning.md</code>). Describes the planned versioning
+  approach; a version negotiation mechanism is not yet implemented.</li>
+<li>Deprecation policy (<code>docs/deprecations.md</code>). No deprecations at this time.</li>
+</ul>
+<h3 id="legal-policy">Legal &amp; policy<a class="headerlink" href="#legal-policy" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>API End User License Agreement (<code>API-EULA.md</code>).</li>
+<li>Project policy, goals, and support boundaries (<code>POLICY.md</code>).</li>
+<li>Safety guidance (<code>SAFETY.md</code>).</li>
+<li>Security reporting policy (<code>SECURITY.md</code>).</li>
+<li>Responsible disclosure process (<code>DISCLOSURE.md</code>).</li>
+<li>Certification and compatibility-claims policy (<code>CERTIFICATION.md</code>).</li>
+<li>Copyright, ownership, and licensing notice (<code>NOTICE.md</code>).</li>
+</ul>
+<h3 id="examples_1">Examples<a class="headerlink" href="#examples_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>FreeCAD workbench reference client — generate gear profiles and send them
+  (<code>examples/spurline/</code>, GPL-3.0).</li>
+<li>Inkscape extensions reference client — draw the workspace, de-duplicate
+  shared edges, size the document, and send drawings (<code>examples/inkscape/</code>,
+  GPL-3.0).</li>
+<li>Examples licensing: MIT by default, with per-subdirectory licenses where a
+  LICENSE file is present (<code>examples/README.md</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; <a href="https://lightburnsoftware.com/">LightBurn Software</a>
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/LightBurnSoftware/LightBurn-REST" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://forum.lightburnsoftware.com/" target="_blank" rel="noopener" title="forum.lightburnsoftware.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M225.9 32C103.3 32 0 130.5 0 252.1 0 256 .1 480 .1 480l225.8-.2c122.7 0 222.1-102.3 222.1-223.9S348.6 32 225.9 32M224 384c-19.4 0-37.9-4.3-54.4-12.1L88.5 392l22.9-75c-9.8-18.1-15.4-38.9-15.4-61 0-70.7 57.3-128 128-128s128 57.3 128 128-57.3 128-128 128"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://lightburnsoftware.com/" target="_blank" rel="noopener" title="lightburnsoftware.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0M5.78 8.75a9.64 9.64 0 0 0 1.363 4.177q.383.64.857 1.215c.245-.296.551-.705.857-1.215A9.64 9.64 0 0 0 10.22 8.75Zm4.44-1.5a9.64 9.64 0 0 0-1.363-4.177c-.307-.51-.612-.919-.857-1.215a10 10 0 0 0-.857 1.215A9.64 9.64 0 0 0 5.78 7.25Zm-5.944 1.5H1.543a6.51 6.51 0 0 0 4.666 5.5q-.184-.271-.352-.552c-.715-1.192-1.437-2.874-1.581-4.948m-2.733-1.5h2.733c.144-2.074.866-3.756 1.58-4.948q.18-.295.353-.552a6.51 6.51 0 0 0-4.666 5.5m10.181 1.5c-.144 2.074-.866 3.756-1.58 4.948q-.18.296-.353.552a6.51 6.51 0 0 0 4.666-5.5Zm2.733-1.5a6.51 6.51 0 0 0-4.666-5.5q.184.272.353.552c.714 1.192 1.436 2.874 1.58 4.948Z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.tabs.sticky","navigation.path","navigation.top","navigation.indexes","navigation.tracking","toc.follow","search.suggest","content.code.copy"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
