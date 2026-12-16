@@ -24,6 +24,35 @@ first version that covers MillMage, from MillMage 1.0 on (see
   `LaserCut.mode`. `mode` is now documented as the cut type name the project
   file uses, lowercased; the existing values are unchanged.
 - `vcarveinlayplug` and `vcarveinlaypocket` in `CncCut.operation`.
+- `/mcp`, a built-in MCP endpoint for AI assistants on the App API ports,
+  turned on with **Settings → Extensions → Allow AI Assistants (MCP)**. It
+  offers the four app capabilities as MCP tools, never machine control.
+  Callers on other computers need network access and the network token shown
+  in the same panel. Guide: `docs/mcp.md`.
+- **Add to Claude Desktop** (Windows and macOS), beside the MCP check box:
+  the application builds a Claude Desktop extension (`.mcpb`) for itself and
+  opens it in Claude Desktop (macOS), or shows it in a file window, ready to
+  drag onto Claude Desktop's Extensions page (Windows). No Python, Node.js or
+  config file needed.
+- `examples/mcp-bridge/`, a standard-library Python script that connects
+  Claude Desktop on another computer, or another assistant that only starts
+  local programs, to the endpoint.
+- Shapes: `GET /api/shapes` and `GET /api/shapes/{id}` (`project`) list the
+  current page's top-level shapes with session ids and bounds;
+  `POST /api/shapes/move`, `/copy` and `/delete` (`project_write`) change them,
+  one undo step per request, all or nothing. Positions come in two frames,
+  chosen with `coordinates`: `workspace` (the rulers' numbers, the default)
+  or `screen` (bottom-left of the canvas as drawn, x right, y up). MCP gets
+  the same as `get_shapes`, `move_shapes`, `copy_shapes` and
+  `delete_shapes`, always in `screen`. Guide: `docs/shapes.md`.
+- `POST /api/shapes/export` (`project`): top-level shapes as one SVG document,
+  as File → Export writes it, with their combined bounds. With an upload and a
+  delete, a client can change a shape's outline or part of a group. MCP gets
+  the same as `export_shapes`, which refuses an SVG over 1 MB.
+- `shape_ids` in the `file_imported` event: the top-level shapes an upload
+  added.
+- `X-Coordinates` on `/api/file/upload`: `screen` puts `X-Position-X/Y` in
+  the screen frame.
 
 ### MillMage pre-release changes
 
@@ -36,6 +65,17 @@ against the MillMage 1.0.00 betas need updating:
   `inlay_male` → `maleinlay`, `vcarve` → `v-carving`,
   `vcarve_clear` → `vcarveclear`. MillMage 1.0.00 Beta 1 and Beta 2 report the
   old names.
+- `X-Position-X/Y` count from the project origin, as the toolbar's X and Y
+  fields do; they ignored the project origin before.
+
+### Fixed
+
+- `X-Origin` names the corner as the user sees it. On a LightBurn machine
+  whose origin is on the right or at the rear, it used to name the mirrored
+  corner: `top-left` placed the top-right corner as seen.
+- `connected` on `GET /api/status` (and the `connection` event) was `true`
+  for device profiles that never talk to a machine, such as **No Machine**.
+  It is now `false` for them, as documented.
 
 ### Clarified
 
@@ -70,35 +110,6 @@ without a version bump.
 
 ### Added
 
-- `/mcp`, a built-in MCP endpoint for AI assistants on the App API ports,
-  turned on with **Settings → Extensions → Allow AI Assistants (MCP)**. It
-  offers the four app capabilities as MCP tools, never machine control.
-  Callers on other computers need network access and the network token shown
-  in the same panel. Guide: `docs/mcp.md`.
-- **Add to Claude Desktop** (Windows and macOS), beside the MCP check box:
-  the application builds a Claude Desktop extension (`.mcpb`) for itself and
-  opens it in Claude Desktop (macOS), or shows it in a file window, ready to
-  drag onto Claude Desktop's Extensions page (Windows). No Python, Node.js or
-  config file needed.
-- `examples/mcp-bridge/`, a standard-library Python script that connects
-  Claude Desktop on another computer, or another assistant that only starts
-  local programs, to the endpoint.
-- Shapes: `GET /api/shapes` and `GET /api/shapes/{id}` (`project`) list the
-  current page's top-level shapes with session ids and bounds;
-  `POST /api/shapes/move`, `/copy` and `/delete` (`project_write`) change them,
-  one undo step per request, all or nothing. Positions come in two frames,
-  chosen with `coordinates`: `workspace` (the rulers' numbers, the default)
-  or `screen` (bottom-left of the canvas as drawn, x right, y up). MCP gets
-  the same as `get_shapes`, `move_shapes`, `copy_shapes` and
-  `delete_shapes`, always in `screen`. Guide: `docs/shapes.md`.
-- `POST /api/shapes/export` (`project`): top-level shapes as one SVG document,
-  as File → Export writes it, with their combined bounds. With an upload and a
-  delete, a client can change a shape's outline or part of a group. MCP gets
-  the same as `export_shapes`, which refuses an SVG over 1 MB.
-- `shape_ids` in the `file_imported` event: the top-level shapes an upload
-  added.
-- `X-Coordinates` on `/api/file/upload`: `screen` puts `X-Position-X/Y` in
-  the screen frame.
 - `profile` on every LightBurn cut entry: `galvo`, `gantry` or `unknown`.
   Derived from the selected device profile, so it is correct with no machine
   physically connected.
@@ -123,11 +134,6 @@ without a version bump.
 
 ### Changed (breaking)
 
-- `X-Origin` names the corner as the user sees it. On a LightBurn machine
-  whose origin is on the right or at the rear, it used to name the mirrored
-  corner: `top-left` placed the top-right corner as seen.
-- On MillMage, `X-Position-X/Y` count from the project origin, as the
-  toolbar's X and Y fields do; they ignored the project origin before.
 - `LaserCutParams` now nests a machine-specific block. Exactly one of
   `params.galvo` / `params.gantry` is present, matching the entry's `profile`;
   the other machine's values remain stored in the project but are not
@@ -150,9 +156,6 @@ without a version bump.
 - `global_passes` was not reported at all. On a galvo it repeats the entire
   sub-layer stack, so a client computing total passes from the response was
   low by that factor.
-- `connected` on `GET /api/status` (and the `connection` event) was `true`
-  for device profiles that never talk to a machine, such as **No Machine**.
-  It is now `false` for them, as documented.
 
 ## 2026-10-19 — LightBurn 2.2.00: specification sync (pre-stable)
 
