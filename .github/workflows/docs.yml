@@ -1,0 +1,45 @@
+# Publishes the docs to the gh-pages branch with mike; Cloudflare Pages serves
+# that branch at apidocs.lightburnsoftware.com. See PUBLISHING.md.
+#
+#   push a vX.Y.Z tag  -> version X.Y (and "latest", if it is the newest tag)
+#   push to main       -> version "dev"
+name: Publish docs
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # mike commits and pushes to gh-pages
+
+# One publish at a time: each one commits to gh-pages.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # all tags, to tell whether this one is the newest
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Configure git
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages --depth=1 || true   # absent before the first publish
+
+      - name: Publish
+        run: bash publish.sh "$GITHUB_REF_NAME"

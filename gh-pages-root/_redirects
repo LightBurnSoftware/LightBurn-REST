@@ -1,0 +1,14 @@
+# Cloudflare Pages redirects for the root of the gh-pages branch. publish.sh
+# copies this folder there on every publish. Before versioning, every page
+# lived at the root; these send the old URLs (and the absolute links in the
+# guides, which also have to work on GitHub) to the latest version.
+/guide/*          /latest/guide/:splat          301
+/reference/*      /latest/reference/:splat      301
+/API-EULA/*       /latest/API-EULA/:splat       301
+/CERTIFICATION/*  /latest/CERTIFICATION/:splat  301
+/CHANGELOG/*      /latest/CHANGELOG/:splat      301
+/DISCLOSURE/*     /latest/DISCLOSURE/:splat     301
+/NOTICE/*         /latest/NOTICE/:splat         301
+/POLICY/*         /latest/POLICY/:splat         301
+/SAFETY/*         /latest/SAFETY/:splat         301
+/SECURITY/*       /latest/SECURITY/:splat       301

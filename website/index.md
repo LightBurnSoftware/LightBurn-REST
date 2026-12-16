@@ -36,7 +36,7 @@ API is available for MillMage.
 | [Getting started](guide/getting-started.md) | Pairing, token derivation, first call |
 | [Authentication](guide/authentication.md) | Tokens, clocks and failure modes |
 | [Endpoint index](guide/api-reference.md) | Every endpoint, grouped by capability |
-| [Full reference](/reference/) | The complete OpenAPI contract, rendered |
+| [Full reference](reference/index.html) | The complete OpenAPI contract, rendered |
 | [Changelog](CHANGELOG.md) | API and documentation changes |
 
 Use of the API is governed by the [API EULA](API-EULA.md).
