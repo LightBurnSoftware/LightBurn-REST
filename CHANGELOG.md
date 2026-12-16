@@ -3,7 +3,7 @@
 This changelog records changes to the LightBurn / MillMage REST API
 documentation and specification. Dates use ISO 8601.
 
-## 1.1 — Unreleased (LightBurn 2.3, MillMage 1.0)
+## 1.1 — Beta (LightBurn 2.3, MillMage 1.0)
 
 A minor version: every change is backward-compatible with 1.0. It is also the
 first version that covers MillMage, from MillMage 1.0 on (see
