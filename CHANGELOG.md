@@ -53,6 +53,13 @@ first version that covers MillMage, from MillMage 1.0 on (see
   added.
 - `X-Coordinates` on `/api/file/upload`: `screen` puts `X-Position-X/Y` in
   the screen frame.
+- `GET /api/support-data` and the `diagnostics` capability it needs: the
+  build, operating system, license status and every preference, as Help >
+  Generate Support Data collects them, without the license key or secrets.
+  MCP gets the same as `get_support_data`. Neither is on a device's port.
+- `ConnectionStatus.device` on `GET /api/status` and the `connection` event:
+  the selected device profile's protocol, connection, controller family, size
+  and units.
 
 ### MillMage pre-release changes
 

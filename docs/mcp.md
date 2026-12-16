@@ -244,6 +244,7 @@ see the warning under [From another computer](#from-another-computer).
 | `get_position` | Machine and workpiece coordinates (mm) |
 | `get_state` | Position, job, settings, overrides, connection, and the result of the last import |
 | `get_units` | Display units for speed and distance |
+| `get_support_data` | Build, system, license status and every preference, as `GET /api/support-data`; not on a device's port |
 | `get_project` | File, shape count, workspace size, device |
 | `get_layers` | Layers in use, or all of them |
 | `get_cuts` | Cut settings in use, as a summary or in full |
@@ -261,6 +262,12 @@ see the warning under [From another computer](#from-another-computer).
 The tool descriptions the assistant receives give the details. The fields are
 those of the matching REST endpoints in the [reference](api-reference.md);
 the shape tools follow [Shapes](shapes.md).
+
+`get_support_data` returns what Help > Generate Support Data collects. It
+leaves out the license key and every secret, but includes file paths, recent
+files, the contact email given for bug reports, and each device's address or
+port. It covers every device profile, so a device's own API port does not
+offer it.
 
 `import_file` and `open_project` return as soon as the application has the
 file; the import runs in the background. Its result appears in `get_state` as

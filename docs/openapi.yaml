@@ -122,6 +122,126 @@ components:
         device_name: { type: string, example: Shapeoko 5 Pro }
         supports_z: { type: boolean }
         supports_overrides: { type: boolean }
+        device:
+          $ref: '#/components/schemas/DeviceSummary'
+
+    DeviceSummary:
+      type: object
+      description: >
+        The selected device profile's type. Present whenever a device profile
+        is selected, whether or not it is connected; absent when none is.
+        Fields the profile does not record are omitted.
+      properties:
+        guid:
+          type: string
+          description: The device profile's id. Stable while the profile exists.
+        protocol:
+          type: string
+          description: >
+            The controller protocol the profile uses, as the application names
+            it internally, e.g. `GRBL`, `Ruida`, `EzCad2`. Not translated.
+          example: GRBL
+        connection:
+          type: string
+          description: >
+            How the application reaches the device: `Serial`, `TCP`, `UDP`,
+            `LibUSB`, `CDM`, `HTTP`, `TCP_R` (LightBurn Bridge), `TCP_PK`
+            (Ruida over TCP), `WebApi`, or `unknown`. Not translated.
+          example: Serial
+        controller_class:
+          type: string
+          description: >
+            The family of controller: `GCode`, `DSP`, `Galvo` or `Print`.
+          example: GCode
+        profile:
+          type: string
+          description: >
+            The machine profile the device was created from, as the
+            application records it internally. For display and diagnosis.
+        width_mm: { type: number, example: 400 }
+        height_mm: { type: number, example: 400 }
+        units:
+          type: string
+          enum: [mm/sec, mm/min, in/sec, in/min, in+mm/sec, in+mm/min, unknown]
+          description: The device profile's speed units.
+        control_units:
+          type: string
+          enum: [mm/sec, mm/min, in/sec, in/min, in+mm/sec, in+mm/min, unknown]
+          description: The units the controller itself works in.
+        class_model:
+          type: string
+          description: >
+            The specific machine model the user picked, for controllers that
+            support it. Usually absent.
+        class_source:
+          type: string
+          description: Where `class_model` came from. Absent with it.
+
+    SupportData:
+      type: object
+      description: >
+        The data Help > Generate Support Data collects, as JSON. Only the
+        top-level groups and the fields of `build` and `system` are part of the
+        API contract. The contents of `prefs` and `license` are the
+        application's internal format: they change between application
+        versions without notice. Use them for diagnosis and
+        display, and don't build features on them.
+      properties:
+        build:
+          type: object
+          properties:
+            version: { type: string, example: 2.3.00 }
+            build_hash:
+              type: string
+              description: The source revision the build was made from.
+            build_type:
+              type: string
+              description: Release, Beta, Nightly or another pre-release type.
+            date:
+              type: string
+              description: The build date. For display only; don't parse it.
+            validity_date:
+              type: string
+              description: For display only; don't parse it.
+        system:
+          type: object
+          properties:
+            name: { type: string, example: Windows 11 Version 25H2 }
+            type: { type: string, example: windows }
+            os_version: { type: string, example: "11" }
+            kernel: { type: string, example: winnt }
+            kernel_version: { type: string, example: 10.0.26200 }
+            arch: { type: string, example: x86_64 }
+            build_arch:
+              type: string
+              description: The architecture the application was built for.
+            screens:
+              type: array
+              items:
+                type: object
+                properties:
+                  PosX: { type: integer }
+                  PosY: { type: integer }
+                  SizeX: { type: integer }
+                  SizeY: { type: integer }
+        license:
+          type: object
+          description: >
+            License status and days left. Never the license key.
+          properties:
+            license_days: { type: integer }
+            status: { type: integer }
+            tags: { type: string }
+            version: { type: integer }
+        prefs:
+          type: object
+          additionalProperties: true
+          description: >
+            Every preference, device profiles included. Includes file paths,
+            recent files, the contact email given for bug reports and each
+            device's address or port. Every secret that is set reads
+            `<redacted>`: the MCP token, paired applications' and pendants'
+            secrets, and vendor network tokens.
 
     JogSettings:
       type: object
@@ -754,6 +874,7 @@ paths:
         | `project` | Read-only project data. `/api/project`, `/api/layers`, `/api/cuts`, `/api/cuts/{index}`, `/api/shapes`, `/api/shapes/{id}`, `/api/material-library`. |
         | `upload`  | Submit files for import. `/api/file/upload`, `/api/file/open`. |
         | `project_write` | Change project data. `POST /api/cuts/{index}`, `POST /api/shapes/move`, `/copy`, `/delete`. |
+        | `diagnostics` | Read the support data, preferences included. `/api/support-data`. |
       security: []
       requestBody:
         required: true
@@ -775,7 +896,7 @@ paths:
                     array of known wire strings; unknown entries fail with 400.
                   items:
                     type: string
-                    enum: [state, project, upload, project_write]
+                    enum: [state, project, upload, project_write, diagnostics]
                   example: [state, project]
       responses:
         '200':
@@ -825,6 +946,10 @@ paths:
         controller over USB — so don't infer a device's behaviour from this
         field. `device_name` is the reliable way to tell which device profile
         is selected.
+
+        `device` (API 1.1+) describes the selected profile's type: protocol,
+        connection, controller family, size and units. The `connection` event
+        carries it too.
       responses:
         '200':
           description: Current connection state and device capabilities
@@ -832,6 +957,32 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ConnectionStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/support-data:
+    get:
+      summary: Support data (API 1.1+)
+      description: |
+        What Help > Generate Support Data collects, as plain JSON: the build,
+        the operating system and screens, the license status, and every
+        preference, device profiles included. Built when requested.
+
+        Needs the `diagnostics` capability. It is for testing pre-release
+        builds and for local tools that help a user diagnose their setup.
+
+        The license key is never included, nor are secrets: every credential
+        that is set reads `<redacted>`. The rest stays in, including file
+        paths, recent files, the contact email given for bug reports, and each
+        device's network address or port. `prefs` is the application's
+        internal format and changes between versions; see `SupportData`.
+      responses:
+        '200':
+          description: The support data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportData'
         '401':
           $ref: '#/components/responses/Unauthorized'
 

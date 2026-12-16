@@ -101,6 +101,7 @@ you need. See [Capabilities](capabilities.md) for the per-endpoint breakdown.
 | `project` | Read-only project data (project, layers, cuts, material library) |
 | `upload`  | Submit files for import (`/api/file/upload`, `/api/file/open`) |
 | `project_write` | Change project data: cut settings (`POST /api/cuts/{index}`), and moving, copying and deleting shapes (`POST /api/shapes/...`) |
+| `diagnostics` | Read the support data, preferences included (`GET /api/support-data`) |
 
 ## What the API is for
 

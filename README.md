@@ -77,8 +77,8 @@ built from this repository by Cloudflare Pages on every push to `main`
   is localhost-only even when network access is enabled.
 - **Capabilities:** a token is scoped at pairing time to any of `state`
   (read-only machine/job state), `project` (read-only project data),
-  `upload` (submit files for import), and `project_write` (change cut
-  settings).
+  `upload` (submit files for import), `project_write` (change cut
+  settings), and `diagnostics` (read the support data).
 
 See [`docs/openapi.yaml`](docs/openapi.yaml) for the full endpoint reference.
 

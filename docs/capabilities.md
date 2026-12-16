@@ -20,7 +20,7 @@ A tool that adjusts cut settings typically needs `project` to read them and
 { "application_name": "My Tool", "capabilities": ["project", "project_write"] }
 ```
 
-## The four capabilities
+## The five capabilities
 
 | Wire string | Grants | Endpoints |
 |-------------|--------|-----------|
@@ -28,6 +28,7 @@ A tool that adjusts cut settings typically needs `project` to read them and
 | `project` | Read-only project data | `GET /api/project`, `GET /api/layers`, `GET /api/cuts`, `GET /api/cuts/{index}`, `GET /api/shapes`, `GET /api/shapes/{id}`, `POST /api/shapes/export`, `GET /api/material-library`, `GET /api/overlay`, `GET /api/overlay/metadata` |
 | `upload` | Submit files for import | `POST /api/file/upload`, `POST /api/file/open` |
 | `project_write` | Change project data | `POST /api/cuts/{index}`, `POST /api/shapes/move`, `POST /api/shapes/copy`, `POST /api/shapes/delete` |
+| `diagnostics` | Read the support data, preferences included (API 1.1+) | `GET /api/support-data` |
 
 A token validates against the endpoints its capabilities cover; calling an
 endpoint outside its scope fails authorization even though the token itself is
@@ -41,5 +42,12 @@ and [Shapes](shapes.md).
 > overlay drawn on the workspace — a photograph of the user's machine and
 > whatever is around it. If your integration doesn't need it, say so in your
 > documentation; users granting `project` are granting this too.
+
+> **`diagnostics` includes personal details.** `GET /api/support-data`
+> returns every preference: file paths, recent files, the contact email the
+> user gave for bug reports, and each device's network address or port. It
+> leaves out the license key and every secret. Request it only for a tool
+> whose job is diagnosis, such as a support or test tool, and request it on its
+> own where you can. The consent dialog tells the user what it covers.
 
 See [`openapi.yaml`](openapi.yaml) for request/response schemas of each endpoint.

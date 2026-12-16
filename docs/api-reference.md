@@ -25,7 +25,7 @@ most recently focused window — see [Overview](overview.md#multiple-instances).
 
 | Method & path | Description |
 |---------------|-------------|
-| `GET /api/status` | Connection status and device capabilities |
+| `GET /api/status` | Connection status and device capabilities; from API 1.1 also the selected device's type (`device`) |
 | `GET /api/position` | Machine and workpiece coordinates |
 | `GET /api/jog/settings` | Current jog distance/speed settings |
 | `GET /api/goto/saved` | Saved positions from the device profile |
@@ -71,6 +71,17 @@ See [Cut settings](cut-settings.md) for the fields each product accepts, how
 changes are validated and applied, and the `409` returned while the cut editor
 is open. See [Shapes](shapes.md) for shape ids, placement, and the rules for
 locked shapes and groups; each shape request is one undo step.
+
+## `diagnostics` capability — support data
+
+| Method & path | Description |
+|---------------|-------------|
+| `GET /api/support-data` | Build, operating system, license status and every preference, as Help > Generate Support Data collects them (API 1.1+) |
+
+The license key and secrets are left out; file paths, recent files and the bug
+report contact email are not. Only `build` and `system` have a stable shape:
+`prefs` is the application's internal format and changes between versions. See
+[Capabilities](capabilities.md).
 
 ## Conventions
 
