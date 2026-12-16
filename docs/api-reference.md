@@ -4,7 +4,7 @@ The authoritative, machine-readable contract is [`openapi.yaml`](openapi.yaml).
 Read it rendered in the [full reference](https://apidocs.lightburnsoftware.com/reference/) or load it into any OpenAPI viewer. This
 page is a human-friendly index grouped by capability.
 
-All endpoints except `GET /` and `POST /api/connect` require a Bearer token
+All endpoints except `GET /`, `GET /api/version` and `POST /api/connect` require a Bearer token
 (see [Authentication](authentication.md)). Base URL: `http://localhost:19520`
 (LightBurn) or `19521` (MillMage) — these ports are fixed per product. Replace
 `localhost` with the host's address when the application has network access
@@ -18,6 +18,7 @@ most recently focused window — see [Overview](overview.md#multiple-instances).
 | Method & path | Description |
 |---------------|-------------|
 | `GET /` | Placeholder HTML page |
+| `GET /api/version` | API version, product and application version (API 1.1+) |
 | `POST /api/connect` | Pair a localhost application; returns a shared secret |
 
 ## `state` capability — read-only machine & job state
@@ -97,9 +98,14 @@ locked shapes and groups; each shape request is one undo step.
   and toggles around activity. It is not a presence or health check — don't
   show it as a fault. How long a link is held open varies by controller and by
   how the device is connected.
-- **Job state on Ruida:** `job.state` is always `idle` and `progress` is never
-  present — the controller runs a job on its own once the file is sent, and
-  the application doesn't track it. On Ruida, `idle` doesn't mean the machine
+- **What is running:** while `job.state` is `running` or `paused`,
+  `job.run_type` says whether it is a job (`job`), a bounding-box frame
+  (`frame`) or an outline frame (`oframe`). It is omitted while the
+  controller is busy with something that is not a run, such as a jog, and on
+  MillMage for a job file uploaded to the machine rather than streamed.
+- **Job state on Ruida:** `job.state` is always `idle`, and `progress` and
+  `run_type` are never present — the controller runs a job on its own once
+  the file is sent, and the application doesn't track it. On Ruida, `idle` doesn't mean the machine
   is free. `device.laser.controller` on `GET /api/project` tells you which
   controller is attached.
 - **Optional fields:** a field the application can't report is omitted rather
@@ -132,6 +138,7 @@ locked shapes and groups; each shape request is one undo step.
 
 ## Stability
 
-Endpoint and field details may change between application releases until
-versioning ships — see [Versioning](versioning.md). Only documented behaviour is
-supported; undocumented responses may change without notice.
+This reference describes API 1.1 (LightBurn 2.3, MillMage 1.0). From API 1.0
+on, documented endpoints and fields change only under the rules in
+[Versioning](versioning.md). Only documented behaviour is supported;
+undocumented responses may change without notice.
